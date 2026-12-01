@@ -1,6 +1,6 @@
-# A Verifiable Business Analytics Project
+# Individual AI Project - Silvia Preziosa (3242208)
 
-### Causal effects of email campaigns in the Hillstrom experiment — and an evidence-based evaluation of AI-agent reliability
+### Causal effects of email campaigns in the Hillstrom experiment - and an evidence-based evaluation of AI-agent reliability
 
 **Status:** original analysis completed 2026-11-18; codified V2 and holdout evaluation completed 2026-11-24. Primary holdout estimates, p-values, and V2 confidence intervals independently recomputed; full human verification protocol **still pending**.
 
