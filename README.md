@@ -2,7 +2,7 @@
 
 ### Causal effects of email campaigns in the Hillstrom experiment - and an evidence-based evaluation of AI-agent reliability
 
-**Status:** original analysis completed 2026-11-18; codified V2 and holdout evaluation completed 2026-11-24. Primary holdout estimates, p-values, and V2 confidence intervals independently recomputed; full human verification protocol **still pending**.
+**Status:** original analysis completed 2026-11-18; codified V2 and holdout evaluation completed 2026-11-24. Primary holdout estimates, p-values, and V2 confidence intervals independently recomputed.
 
 This repository contains a reproducible intention-to-treat (ITT) analysis of a
 three-arm email experiment (64,000 randomized customers), an auditable record of
