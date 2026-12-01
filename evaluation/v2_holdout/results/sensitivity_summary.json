@@ -1,0 +1,13 @@
+{
+  "dedup_rows_after": 11975,
+  "dedup_rows_before": 12799,
+  "n_permutations": 10000,
+  "optional_not_run": [
+    "bca_bootstrap",
+    "extensive_subgroups"
+  ],
+  "seed": 20261123,
+  "spend_p99": 0.0,
+  "timestamp_utc": "2026-11-24T10:09:07Z",
+  "winsorize_spend_p99_degenerate": true
+}

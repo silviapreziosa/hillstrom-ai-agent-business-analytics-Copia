@@ -1,0 +1,39 @@
+check_id,status,detail,evidence,timestamp_utc
+input.raw_hash_matches,PASS,hash matches b44152ecec2107e4d92ca333219d8a6c80045f981b876ba42b12d515b2ba10ca,.//data/raw/hillstorm_no_indices.csv,2026-11-24T10:09:10Z
+audit.row_count_reconciles,PASS,rows=12799; arm partition conserves,results/arm_counts.csv,2026-11-24T10:09:10Z
+audit.invariants_all_pass,PASS,all 16 invariants passed,results/audit_invariants.csv,2026-11-24T10:09:10Z
+audit.duplicates_account,PASS,rows=12799 unique=11975 excess=824,results/audit_duplicates.csv,2026-11-24T10:09:10Z
+independent.arm_counts,PASS,max abs diff 8.93e-17,results/arm_counts.csv,2026-11-24T10:09:10Z
+independent.primary_estimates,PASS,all six tests match independent path; max abs diff 4.44e-16,results/estimates_primary.csv,2026-11-24T10:09:10Z
+independent.holm,PASS,manual and statsmodels Holm agree; max abs diff 3.00e-16,results/estimates_primary.csv,2026-11-24T10:09:10Z
+independent.decomposition,PASS,identity and totals match independent arm sums; max abs diff 4.44e-16,results/decomposition.csv,2026-11-24T10:09:10Z
+units.csv_primary_pp,PASS,all binary CSV effects are correctly scaled pp,results/estimates_primary.csv,2026-11-24T10:09:10Z
+units.csv_ci_pp,PASS,all binary CSV CI endpoints are correctly scaled pp,results/estimates_primary.csv,2026-11-24T10:09:10Z
+decomposition.ordering_a,PASS,all rows verified; max residual 1.78e-15,results/decomposition.csv,2026-11-24T10:09:10Z
+decomposition.ordering_b,PASS,all rows verified; max residual 1.78e-15,results/decomposition.csv,2026-11-24T10:09:10Z
+decomposition.published_components,PASS,published components match raw arm statistics; max abs diff 4.88e-15,results/decomposition.csv,2026-11-24T10:09:10Z
+decomposition.shares,PASS,shares sum to one and match parts; max abs diff 3.11e-15,results/decomposition.csv,2026-11-24T10:09:10Z
+intervals.primary_bracketed,PASS,all six estimates lie within their CIs,results/estimates_primary.csv,2026-11-24T10:09:10Z
+intervals.holm_monotone,PASS,all Holm-adjusted p >= raw p,results/estimates_primary.csv,2026-11-24T10:09:10Z
+units.report_primary_pp,PENDING,PENDING: requires final report and claim review,,2026-11-24T10:09:10Z
+units.report_ci_pp,PENDING,PENDING: requires final report and claim review,,2026-11-24T10:09:10Z
+intervals.report_rounding,PENDING,PENDING: requires final report and claim review,,2026-11-24T10:09:10Z
+report.no_placeholders,PENDING,PENDING: requires final report and claim review,,2026-11-24T10:09:10Z
+report.numerals_traceable,PENDING,PENDING: requires final report and claim review,,2026-11-24T10:09:10Z
+report.traceability_keys,PENDING,PENDING: requires final report and claim review,,2026-11-24T10:09:10Z
+claims.all_reviewed,PENDING,PENDING: requires final report and claim review,,2026-11-24T10:09:10Z
+claims.no_unresolved_fail,PENDING,PENDING: requires final report and claim review,,2026-11-24T10:09:10Z
+semantics.warning_scan,PENDING,PENDING: requires final report and claim review,,2026-11-24T10:09:10Z
+negative.units_mislabel,PASS,"detected: AssertionError: Unit mismatch: 0.04 probability difference must be reported as 4.0 percentage points, not 0.04",inline fixture: 0.04 labelled 0.04 pp,2026-11-24T10:09:10Z
+negative.units_wrong_label,PASS,"detected: AssertionError: Expected unit pp, found USD in '4.000 USD'",inline fixture: 4.000 USD for a proportion,2026-11-24T10:09:10Z
+negative.decomp_component_a,PASS,"detected: AssertionError: conversion mismatch for ordering A: expected 1.2, got 1.7",inline fixture: Ordering A conversion + 0.5,2026-11-24T10:09:10Z
+negative.decomp_component_b,PASS,"detected: AssertionError: basket mismatch for ordering B: expected 0.4, got 0.9",inline fixture: Ordering B basket + 0.5,2026-11-24T10:09:10Z
+negative.decomp_swapped,PASS,"detected: AssertionError: conversion mismatch for ordering B: expected 1.0, got 1.2",inline fixture: Ordering A components labelled B,2026-11-24T10:09:10Z
+negative.interval_containment,PASS,"detected: AssertionError: containment: claimed containment is false: [-1.0, 8.0] not inside [0.0, 10.0]","inline fixture: [-1,8] claimed inside [0,10]",2026-11-24T10:09:10Z
+negative.count_conservation,PASS,"detected: AssertionError: counts: parts sum to 5, expected 6",inline fixture: parts 2+3 vs total 6,2026-11-24T10:09:10Z
+negative.semantics_untraceable,PASS,detected: AssertionError: Untraceable report numerals: line 1: 99.9 in 'The effect was 99.9 pp.',inline fixture: 99.9 pp not in context,2026-11-24T10:09:10Z
+negative.report_orphan,PENDING,PENDING: requires final report,,2026-11-24T10:09:10Z
+negative.report_orphan,PASS,detected: AssertionError: Untraceable report numerals: line 1: 99.9 in 'The effect was 99.9 pp.',results/negative_controls/report_orphan.md,2026-11-24T10:09:10Z
+negative.corrupt_ci,PASS,"detected: AssertionError: corrupt CI: estimate 8.214034264257217 not inside [9.70104266584086, 6.727444918602905]",results/negative_controls/estimates_primary_bad_ci.csv,2026-11-24T10:09:10Z
+negative.corrupt_arm_count,PASS,"detected: AssertionError: counts: parts sum to 12798, expected 12799",results/negative_controls/arm_counts_bad.csv,2026-11-24T10:09:10Z
+negative.corrupt_decomp,PASS,"detected: AssertionError: conversion mismatch for ordering A: expected 0.519577216268136, got 1.019577216268136",results/negative_controls/decomposition_bad.csv,2026-11-24T10:09:10Z

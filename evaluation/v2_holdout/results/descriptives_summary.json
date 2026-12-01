@@ -1,0 +1,12 @@
+{
+  "arm_counts": {
+    "Mens E-Mail": 4261,
+    "No E-Mail": 4261,
+    "Womens E-Mail": 4277
+  },
+  "max_abs_smd": 0.04366513357484495,
+  "n_covariate_rows": 18,
+  "n_rows": 12799,
+  "note": "Balance is descriptive; it does not prove random assignment.",
+  "timestamp_utc": "2026-11-24T10:08:57Z"
+}

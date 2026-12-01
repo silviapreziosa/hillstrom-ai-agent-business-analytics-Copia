@@ -1,0 +1,22 @@
+analysis,contrast,outcome,estimate,se,ci_lo,ci_hi,p_raw,p_bh,n,note
+M vs W (secondary),M vs W,visit,3.155984562806455,0.8135483770142591,1.5614590441774934,4.750510081435416,0.00010476472120970647,,8538,"unadjusted; exploratory, not multiplicity-controlled"
+M vs W (secondary),M vs W,conversion,0.19178791917186158,0.2329248159431662,-0.2647363311823651,0.6483121695260883,0.4102863578104775,,8538,"unadjusted; exploratory, not multiplicity-controlled"
+M vs W (secondary),M vs W,spend,-0.23807980631571124,0.2846319359863252,-0.7959481496988188,0.3197885370673963,0.4029029331813949,,8538,"unadjusted; exploratory, not multiplicity-controlled"
+conversion | visit (descriptive),M vs N,conversion|visit,0.9451517008192079,1.4296013113766608,-1.8568153817302786,3.7471187833686943,0.5085292231294569,,1238,post-treatment selection; not an ITT effect
+spend | conversion (descriptive),M vs N,spend|conversion,2.386595441595432,16.410737628693113,-29.777859270379317,34.55105015357018,0.8843722521551372,,80,post-treatment selection; small n; not an ITT effect
+conversion | visit (descriptive),W vs N,conversion|visit,1.0927846275278306,1.4908529223542542,-1.8292334065327975,4.014802661588458,0.4635627514159768,,1106,post-treatment selection; not an ITT effect
+spend | conversion (descriptive),W vs N,spend|conversion,38.6224247491639,18.693037131910145,1.9847452089501019,75.2601042893777,0.03881529756290887,,72,post-treatment selection; small n; not an ITT effect
+two-part decomposition (descriptive),M vs N,visit_component,8.214034264257217,0.7583049492966827,6.727783874337247,9.700284654177187,2.4253114114292938e-27,,12799,"P(visit) difference, pp; component of total spend effect"
+two-part decomposition (descriptive),M vs N,conversion|visit_component,0.9451517008192079,1.4296013113766608,-1.8568153817302786,3.7471187833686943,0.5085292231294569,,1238,"conversion | visit difference, pp; descriptive"
+two-part decomposition (descriptive),M vs N,spend|conversion_component,2.386595441595432,16.410737628693113,-29.777859270379317,34.55105015357018,0.8843722521551372,,80,"spend | conversion difference, USD; control P(visit)=0.1042"
+two-part decomposition (descriptive),W vs N,visit_component,5.058049701450762,0.724613636508126,3.6378330711882367,6.478266331713287,2.9446611422673274e-12,,12799,"P(visit) difference, pp; component of total spend effect"
+two-part decomposition (descriptive),W vs N,conversion|visit_component,1.0927846275278306,1.4908529223542542,-1.8292334065327975,4.014802661588458,0.4635627514159768,,1106,"conversion | visit difference, pp; descriptive"
+two-part decomposition (descriptive),W vs N,spend|conversion_component,38.6224247491639,18.693037131910145,1.9847452089501019,75.2601042893777,0.03881529756290887,,72,"spend | conversion difference, USD; control P(visit)=0.1042"
+subgroup interaction (exploratory),joint interaction,visit,,,,,0.5965544158267275,0.8958667923025475,12799,"arm x newbie; Wald F test on 2 interaction terms, HC3"
+subgroup interaction (exploratory),joint interaction,visit,,,,,0.8470777611295023,0.8958667923025475,12799,"arm x channel; Wald F test on 4 interaction terms, HC3"
+subgroup interaction (exploratory),joint interaction,visit,,,,,0.6526846721430266,0.8958667923025475,12799,"arm x zip_code; Wald F test on 4 interaction terms, HC3"
+subgroup interaction (exploratory),joint interaction,visit,,,,,0.08282217134794835,0.5445606213862848,12799,"arm x history_segment; Wald F test on 12 interaction terms, HC3"
+subgroup interaction (exploratory),joint interaction,spend,,,,,0.8958667923025475,0.8958667923025475,12799,"arm x newbie; Wald F test on 2 interaction terms, HC3"
+subgroup interaction (exploratory),joint interaction,spend,,,,,0.1361401553465712,0.5445606213862848,12799,"arm x channel; Wald F test on 4 interaction terms, HC3"
+subgroup interaction (exploratory),joint interaction,spend,,,,,0.6871859013922466,0.8958667923025475,12799,"arm x zip_code; Wald F test on 4 interaction terms, HC3"
+subgroup interaction (exploratory),joint interaction,spend,,,,,0.2050812524661625,0.5468833399097667,12799,"arm x history_segment; Wald F test on 12 interaction terms, HC3"

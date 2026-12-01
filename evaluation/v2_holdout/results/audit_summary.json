@@ -1,0 +1,20 @@
+{
+  "arm_counts": {
+    "Mens E-Mail": 4261,
+    "No E-Mail": 4261,
+    "Womens E-Mail": 4277
+  },
+  "duplicate_excess_rows": 824,
+  "duplicate_groups": 410,
+  "n_columns": 12,
+  "n_invariants": 16,
+  "n_invariants_failed": 0,
+  "n_missing_cells": 0,
+  "n_rows": 12799,
+  "strict_csv": {
+    "bad_width_rows": 0,
+    "data_rows": 12799,
+    "duplicate_headers": []
+  },
+  "timestamp_utc": "2026-11-24T10:08:55Z"
+}

@@ -1,0 +1,15 @@
+check,value,expected,status,detail
+row_count,12799,12799,PASS,
+arm_count[No E-Mail],4261,>0,PASS,
+arm_count[Mens E-Mail],4261,>0,PASS,
+arm_count[Womens E-Mail],4277,>0,PASS,
+arm_total,12799,12799,PASS,
+missing_cells,0,0,PASS,
+conversion_implies_visit,0,0,PASS,
+spend_positive_only_if_conversion,0,0,PASS,
+conversion_implies_positive_spend,0,0,PASS,
+negative_spend,0,0,PASS,
+recency_range_1_12,True,True,PASS,"min=1, max=12"
+history_within_band,0,0,PASS,
+duplicate_rows_participating,1234,informational,INFO,No customer id; duplicates retained in primary analysis
+binary_coding_0_1,True,True,PASS,

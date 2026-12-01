@@ -1,0 +1,10 @@
+{
+  "n_claims": 13,
+  "n_keys_used": 109,
+  "n_sections": 8,
+  "n_unused_keys": 126,
+  "report_chars": 15936,
+  "report_sha256": "b845cc29d6a4ecb9cb153114a71cfc9d4090806f81c977066dbb3099dc5d7839",
+  "run_id": "build02_20261124",
+  "timestamp_utc": "2026-11-24T10:09:10Z"
+}

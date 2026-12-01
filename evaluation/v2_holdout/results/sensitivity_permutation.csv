@@ -1,0 +1,10 @@
+treatment,control,outcome,observed_diff_natural,p_permutation,n_permutations,seed,method,unit
+Mens E-Mail,No E-Mail,visit,0.08214034264257217,9.999000099990002e-05,10000,20261123,label permutation preserving arm sizes,pp
+Mens E-Mail,No E-Mail,conversion,0.006571227411405774,0.0025997400259974,10000,20261124,label permutation preserving arm sizes,pp
+Mens E-Mail,No E-Mail,spend,0.5341398732691858,0.008799120087991202,10000,20261125,label permutation preserving arm sizes,USD per randomized row
+Womens E-Mail,No E-Mail,visit,0.05058049701450762,9.999000099990002e-05,10000,20261126,label permutation preserving arm sizes,pp
+Womens E-Mail,No E-Mail,conversion,0.004653348219687158,0.024897510248975102,10000,20261127,label permutation preserving arm sizes,pp
+Womens E-Mail,No E-Mail,spend,0.772219679584897,0.0022997700229977,10000,20261128,label permutation preserving arm sizes,USD per randomized row
+Mens E-Mail,Womens E-Mail,visit,0.03155984562806455,0.00039996000399960006,10000,20261129,label permutation preserving arm sizes,pp
+Mens E-Mail,Womens E-Mail,conversion,0.0019178791917186157,0.42415758424157585,10000,20261130,label permutation preserving arm sizes,pp
+Mens E-Mail,Womens E-Mail,spend,-0.23807980631571124,0.40915908409159085,10000,20261131,label permutation preserving arm sizes,USD per randomized row

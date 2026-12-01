@@ -1,0 +1,5 @@
+metric,value
+max_cooks_distance,0.08428954173842905
+rows_cooks_gt_4_over_n,126.0
+max_leverage,0.0002346866932645176
+max_abs_standardized_resid,32.821035075345264

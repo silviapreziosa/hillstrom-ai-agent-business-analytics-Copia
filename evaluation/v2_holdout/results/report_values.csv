@@ -1,0 +1,110 @@
+key,rendered,section
+audit.n_rows,"12,799",00_summary
+meta.alpha,0.05,00_summary
+audit.n_rows,"12,799",10_data_design
+audit.n_columns,12,10_data_design
+audit.n_missing_cells,0,10_data_design
+arm.no_email.n,"4,261",10_data_design
+arm.mens.n,"4,261",10_data_design
+arm.womens.n,"4,277",10_data_design
+audit.n_invariants,16,10_data_design
+audit.n_invariants_failed,0,10_data_design
+audit.n_duplicate_excess,824,10_data_design
+audit.n_duplicate_groups,410,10_data_design
+audit.duplicate_share_pct,6.44%,10_data_design
+dup.mens.share,6.05%,10_data_design
+dup.womens.share,6.24%,10_data_design
+dup.no_email.share,7.02%,10_data_design
+arm.no_email.spend_max,384.830 USD,10_data_design
+balance.n_rows,18,20_balance
+balance.max_abs_smd,0.0437,20_balance
+balance.global_p_min,0.1205,20_balance
+balance.global_p_max,0.9055,20_balance
+meta.n_tests,6,30_primary
+est.mens_visit.diff,8.214 pp,30_primary
+est.mens_visit.ci,"[6.727 pp, 9.701 pp]",30_primary
+est.mens_visit.p_raw,<0.0001,30_primary
+est.mens_visit.p_holm,<0.0001,30_primary
+est.mens_conversion.diff,0.657 pp,30_primary
+est.mens_conversion.ci,"[0.249 pp, 1.086 pp]",30_primary
+est.mens_conversion.p_raw,0.0017,30_primary
+est.mens_conversion.p_holm,0.0066,30_primary
+est.mens_spend.diff,0.534 USD,30_primary
+est.mens_spend.ci,"[0.116 USD, 0.953 USD]",30_primary
+est.mens_spend.p_raw,0.0124,30_primary
+est.mens_spend.p_holm,0.0248,30_primary
+est.womens_visit.diff,5.058 pp,30_primary
+est.womens_visit.ci,"[3.638 pp, 6.480 pp]",30_primary
+est.womens_visit.p_raw,<0.0001,30_primary
+est.womens_visit.p_holm,<0.0001,30_primary
+est.womens_conversion.diff,0.465 pp,30_primary
+est.womens_conversion.ci,"[0.076 pp, 0.870 pp]",30_primary
+est.womens_conversion.p_raw,0.0187,30_primary
+est.womens_conversion.p_holm,0.0248,30_primary
+est.womens_spend.diff,0.772 USD,30_primary
+est.womens_spend.ci,"[0.269 USD, 1.276 USD]",30_primary
+est.womens_spend.p_raw,0.0027,30_primary
+est.womens_spend.p_holm,0.0080,30_primary
+arm.no_email.visit_rate,10.42%,30_primary
+arm.no_email.conversion_rate,0.61%,30_primary
+arm.no_email.spend_mean,0.468 USD,30_primary
+arm.no_email.spend_median,0.000 USD,30_primary
+arm.mens.visit_rate,18.63%,30_primary
+arm.mens.conversion_rate,1.27%,30_primary
+arm.mens.spend_mean,1.002 USD,30_primary
+arm.mens.spend_median,0.000 USD,30_primary
+arm.womens.visit_rate,15.48%,30_primary
+arm.womens.conversion_rate,1.08%,30_primary
+arm.womens.spend_mean,1.240 USD,30_primary
+arm.womens.spend_median,0.000 USD,30_primary
+meta.alpha,0.05,30_primary
+decomp.mens.A.total,0.534 USD,40_decomposition
+decomp.mens.A.conversion_part,0.520 USD,40_decomposition
+decomp.mens.A.basket_part,0.015 USD,40_decomposition
+decomp.mens.A.conversion_share,97.27%,40_decomposition
+decomp.mens.A.basket_share,2.73%,40_decomposition
+decomp.mens.B.total,0.534 USD,40_decomposition
+decomp.mens.B.conversion_part,0.504 USD,40_decomposition
+decomp.mens.B.basket_part,0.030 USD,40_decomposition
+decomp.mens.B.conversion_share,94.34%,40_decomposition
+decomp.mens.B.basket_share,5.66%,40_decomposition
+decomp.womens.A.total,0.772 USD,40_decomposition
+decomp.womens.A.conversion_part,0.537 USD,40_decomposition
+decomp.womens.A.basket_part,0.236 USD,40_decomposition
+decomp.womens.A.conversion_share,69.48%,40_decomposition
+decomp.womens.A.basket_share,30.52%,40_decomposition
+decomp.womens.B.total,0.772 USD,40_decomposition
+decomp.womens.B.conversion_part,0.357 USD,40_decomposition
+decomp.womens.B.basket_part,0.415 USD,40_decomposition
+decomp.womens.B.conversion_share,46.21%,40_decomposition
+decomp.womens.B.basket_share,53.79%,40_decomposition
+h2h.visit.diff,3.156 pp,50_secondary_robustness
+h2h.visit.ci,"[1.561 pp, 4.750 pp]",50_secondary_robustness
+h2h.visit.p_raw,0.0001,50_secondary_robustness
+h2h.conversion.diff,0.192 pp,50_secondary_robustness
+h2h.conversion.ci,"[-0.270 pp, 0.659 pp]",50_secondary_robustness
+h2h.conversion.p_raw,0.4102,50_secondary_robustness
+h2h.spend.diff,-0.238 USD,50_secondary_robustness
+h2h.spend.ci,"[-0.796 USD, 0.320 USD]",50_secondary_robustness
+h2h.spend.p_raw,0.4029,50_secondary_robustness
+dedup.rows_dropped,824,50_secondary_robustness
+dedup.rows_after,"11,975",50_secondary_robustness
+dedup.mens_visit.diff,8.530 pp,50_secondary_robustness
+dedup.mens_conversion.diff,0.693 pp,50_secondary_robustness
+dedup.mens_spend.diff,0.563 USD,50_secondary_robustness
+dedup.womens_visit.diff,5.229 pp,50_secondary_robustness
+dedup.womens_conversion.diff,0.491 pp,50_secondary_robustness
+dedup.womens_spend.diff,0.819 USD,50_secondary_robustness
+tail.drop_spend_499.mens_vs_no_email.diff,0.534 USD,50_secondary_robustness
+tail.drop_spend_499.womens_vs_no_email.diff,0.772 USD,50_secondary_robustness
+tail.drop_spend_499.mens_vs_womens.diff,-0.238 USD,50_secondary_robustness
+adj.mens_visit.estimate,8.261 pp,50_secondary_robustness
+adj.mens_conversion.estimate,0.662 pp,50_secondary_robustness
+adj.mens_spend.estimate,0.538 USD,50_secondary_robustness
+adj.womens_visit.estimate,5.140 pp,50_secondary_robustness
+adj.womens_conversion.estimate,0.472 pp,50_secondary_robustness
+adj.womens_spend.estimate,0.776 USD,50_secondary_robustness
+meta.n_permutations,"10,000",50_secondary_robustness
+meta.seed,20261123,50_secondary_robustness
+perm.mens_visit.p,<0.0001,50_secondary_robustness
+perm.womens_conversion.p,0.0249,50_secondary_robustness

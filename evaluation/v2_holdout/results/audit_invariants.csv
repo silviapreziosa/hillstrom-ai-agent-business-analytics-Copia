@@ -1,0 +1,17 @@
+invariant,passed,detail
+strict_parse_matches_pandas,True,strict_rows=12799 pandas_rows=12799 bad_width=0
+unique_header,True,"header=['recency', 'history_segment', 'history', 'mens', 'womens', 'zip_code', 'newbie', 'channel', 'segment', 'visit', 'conversion', 'spend'] duplicates=[]"
+conversion_implies_visit,True,conversion=1 and visit=0: 0
+spend_positive_iff_conversion,True,mismatches: 0
+spend_nonnegative,True,min=0.0
+visit_binary,True,"values=[0, 1]"
+conversion_binary,True,"values=[0, 1]"
+mens_binary,True,"values=[0, 1]"
+womens_binary,True,"values=[0, 1]"
+newbie_binary,True,"values=[0, 1]"
+arm_membership,True,"values=['Mens E-Mail', 'No E-Mail', 'Womens E-Mail']"
+zip_values,True,"values=['Rural', 'Surburban', 'Urban']"
+channel_values,True,"values=['Multichannel', 'Phone', 'Web']"
+recency_range,True,min=1 max=12
+history_positive,True,min=29.99
+history_segment_consistent,True,"1) $0 - $100: [0.0, 100.0] observed [29.99, 99.99]; 2) $100 - $200: [100.0, 200.0] observed [100.01, 199.95]; 3) $200 - $350: [200.0, 350.0] observed [200.0, 349.96]; 4) $350 - $500: [350.0, 500.0] observed [350.05, 499.7]; 5) $500 - $750: [500.0, 750.0] observed [500.0, 749.79]; 6) $750 - $1,000: [750.0, 1000.0] observed [750.25, 996.89]; 7) $1,000 +: [1000.0, inf] observed [1000.15, 3215.97]"

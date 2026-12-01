@@ -1,0 +1,12 @@
+{
+  "alpha": 0.05,
+  "arm_counts": {
+    "Mens E-Mail": 4261,
+    "No E-Mail": 4261,
+    "Womens E-Mail": 4277
+  },
+  "correction": "holm",
+  "n_rows": 12799,
+  "n_tests": 6,
+  "timestamp_utc": "2026-11-24T10:08:58Z"
+}

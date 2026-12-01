@@ -1,0 +1,234 @@
+key,value,display,unit,source_file,generating_script,report_location
+audit.n_rows,12799,"12,799",rows,results/audit_summary.json,scripts/01_audit.py,00_summary;10_data_design
+audit.n_columns,12,12,columns,results/audit_summary.json,scripts/01_audit.py,10_data_design
+audit.n_missing_cells,0,0,cells,results/audit_summary.json,scripts/01_audit.py,10_data_design
+audit.n_invariants,16,16,checks,results/audit_summary.json,scripts/01_audit.py,10_data_design
+audit.n_invariants_failed,0,0,checks,results/audit_summary.json,scripts/01_audit.py,10_data_design
+audit.n_duplicate_excess,824,824,rows,results/audit_duplicates.csv,scripts/01_audit.py,10_data_design
+audit.n_duplicate_groups,410,410,groups,results/audit_duplicates.csv,scripts/01_audit.py,10_data_design
+audit.duplicate_share_pct,0.06438002968981951,6.44%,share,results/audit_duplicates.csv,scripts/01_audit.py,10_data_design
+dup.mens.excess,258,258,rows,results/audit_duplicates_by_arm.csv,scripts/01_audit.py,
+dup.mens.share,0.0605491668622389,6.05%,share,results/audit_duplicates_by_arm.csv,scripts/01_audit.py,10_data_design
+dup.no_email.excess,299,299,rows,results/audit_duplicates_by_arm.csv,scripts/01_audit.py,
+dup.no_email.share,0.070171321286083,7.02%,share,results/audit_duplicates_by_arm.csv,scripts/01_audit.py,10_data_design
+dup.womens.excess,267,267,rows,results/audit_duplicates_by_arm.csv,scripts/01_audit.py,
+dup.womens.share,0.0624269347673603,6.24%,share,results/audit_duplicates_by_arm.csv,scripts/01_audit.py,10_data_design
+arm.no_email.n,4261,"4,261",rows,results/descriptives_outcomes.csv,scripts/02_descriptives.py,10_data_design
+arm.no_email.visit_count,444,444,rows,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.no_email.visit_rate,0.1042008918094344,10.42%,share,results/descriptives_outcomes.csv,scripts/02_descriptives.py,30_primary
+arm.no_email.conversion_count,26,26,rows,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.no_email.conversion_rate,0.0061018540248767,0.61%,share,results/descriptives_outcomes.csv,scripts/02_descriptives.py,30_primary
+arm.no_email.spend_sum,1993.73,1993.730 USD,USD,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.no_email.spend_mean,0.4679019009622154,0.468 USD,USD per randomized row,results/descriptives_outcomes.csv,scripts/02_descriptives.py,30_primary
+arm.no_email.spend_mean_among_converters,76.68192307692308,76.682 USD,USD among converters,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.no_email.spend_median,0.0,0.000 USD,USD,results/descriptives_outcomes.csv,scripts/02_descriptives.py,30_primary
+arm.no_email.spend_max,384.83,384.830 USD,USD,results/descriptives_outcomes.csv,scripts/02_descriptives.py,10_data_design
+arm.mens.n,4261,"4,261",rows,results/descriptives_outcomes.csv,scripts/02_descriptives.py,10_data_design
+arm.mens.visit_count,794,794,rows,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.mens.visit_rate,0.1863412344520065,18.63%,share,results/descriptives_outcomes.csv,scripts/02_descriptives.py,30_primary
+arm.mens.conversion_count,54,54,rows,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.mens.conversion_rate,0.0126730814362825,1.27%,share,results/descriptives_outcomes.csv,scripts/02_descriptives.py,30_primary
+arm.mens.spend_sum,4269.700000000001,4269.700 USD,USD,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.mens.spend_mean,1.0020417742314012,1.002 USD,USD per randomized row,results/descriptives_outcomes.csv,scripts/02_descriptives.py,30_primary
+arm.mens.spend_mean_among_converters,79.06851851851852,79.069 USD,USD among converters,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.mens.spend_median,0.0,0.000 USD,USD,results/descriptives_outcomes.csv,scripts/02_descriptives.py,30_primary
+arm.mens.spend_max,295.21,295.210 USD,USD,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.womens.n,4277,"4,277",rows,results/descriptives_outcomes.csv,scripts/02_descriptives.py,10_data_design
+arm.womens.visit_count,662,662,rows,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.womens.visit_rate,0.154781388823942,15.48%,share,results/descriptives_outcomes.csv,scripts/02_descriptives.py,30_primary
+arm.womens.conversion_count,46,46,rows,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.womens.conversion_rate,0.0107552022445639,1.08%,share,results/descriptives_outcomes.csv,scripts/02_descriptives.py,30_primary
+arm.womens.spend_sum,5304.0,5304.000 USD,USD,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.womens.spend_mean,1.2401215805471124,1.240 USD,USD per randomized row,results/descriptives_outcomes.csv,scripts/02_descriptives.py,30_primary
+arm.womens.spend_mean_among_converters,115.30434782608698,115.304 USD,USD among converters,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+arm.womens.spend_median,0.0,0.000 USD,USD,results/descriptives_outcomes.csv,scripts/02_descriptives.py,30_primary
+arm.womens.spend_max,362.2,362.200 USD,USD,results/descriptives_outcomes.csv,scripts/02_descriptives.py,
+balance.max_abs_smd,0.04366513357484495,0.0437,standardized mean difference,results/table1_balance.csv,scripts/02_descriptives.py,20_balance
+balance.n_rows,18,18,rows,results/table1_balance.csv,scripts/02_descriptives.py,20_balance
+balance.global_p_min,0.1205469755599733,0.1205,p-value,results/table1_balance.csv,scripts/02_descriptives.py,20_balance
+balance.global_p_max,0.9054517370577344,0.9055,p-value,results/table1_balance.csv,scripts/02_descriptives.py,20_balance
+est.mens_visit.diff_value,8.214034264257217,8.214 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_visit.diff,8.214034264257217,8.214 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.mens_visit.ci_lo,6.727444918602905,6.727 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_visit.ci_hi,9.70104266584086,9.701 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_visit.ci,"[6.727444918602905, 9.70104266584086]","[6.727 pp, 9.701 pp]",pp,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.mens_visit.p_raw,5.343890383463738e-27,<0.0001,p-value,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.mens_visit.p_holm,3.206334230078243e-26,<0.0001,p-value,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.mens_visit.n_treat,4261,"4,261",rows,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_visit.n_control,4261,"4,261",rows,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_visit.mean_treat,0.1863412344520065,18.63%,share,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_visit.mean_control,0.1042008918094344,10.42%,share,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_visit.method,two_proportion_z,two_proportion_z,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_visit.ci_method,newcombe,newcombe,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_visit.unit,pp,pp,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_conversion.diff_value,0.6571227411405773,0.657 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_conversion.diff,0.6571227411405773,0.657 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.mens_conversion.ci_lo,0.2489733044064899,0.249 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_conversion.ci_hi,1.0857196118297077,1.086 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_conversion.ci,"[0.2489733044064899, 1.0857196118297077]","[0.249 pp, 1.086 pp]",pp,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.mens_conversion.p_raw,0.0016592048166103,0.0017,p-value,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.mens_conversion.p_holm,0.0066368192664415,0.0066,p-value,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.mens_conversion.n_treat,4261,"4,261",rows,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_conversion.n_control,4261,"4,261",rows,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_conversion.mean_treat,0.0126730814362825,1.27%,share,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_conversion.mean_control,0.0061018540248767,0.61%,share,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_conversion.method,two_proportion_z,two_proportion_z,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_conversion.ci_method,newcombe,newcombe,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_conversion.unit,pp,pp,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_spend.diff_value,0.5341398732691858,0.534 USD,USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_spend.diff,0.5341398732691858,0.534 USD,USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.mens_spend.ci_lo,0.1155289151083763,0.116 USD,USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_spend.ci_hi,0.9527508314299952,0.953 USD,USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_spend.ci,"[0.1155289151083763, 0.9527508314299952]","[0.116 USD, 0.953 USD]",USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.mens_spend.p_raw,0.0123954496276249,0.0124,p-value,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.mens_spend.p_holm,0.0247908992552499,0.0248,p-value,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.mens_spend.n_treat,4261,"4,261",rows,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_spend.n_control,4261,"4,261",rows,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_spend.mean_treat,1.0020417742314012,1.002 USD,USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_spend.mean_control,0.4679019009622154,0.468 USD,USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_spend.method,welch_t,welch_t,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_spend.ci_method,welch_t,welch_t,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.mens_spend.unit,USD per randomized row,USD per randomized row,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_visit.diff_value,5.058049701450762,5.058 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_visit.diff,5.058049701450762,5.058 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.womens_visit.ci_lo,3.6376757685321617,3.638 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_visit.ci_hi,6.479640905561896,6.480 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_visit.ci,"[3.6376757685321617, 6.479640905561896]","[3.638 pp, 6.480 pp]",pp,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.womens_visit.p_raw,3.42333878617557e-12,<0.0001,p-value,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.womens_visit.p_holm,1.711669393087785e-11,<0.0001,p-value,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.womens_visit.n_treat,4277,"4,277",rows,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_visit.n_control,4261,"4,261",rows,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_visit.mean_treat,0.154781388823942,15.48%,share,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_visit.mean_control,0.1042008918094344,10.42%,share,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_visit.method,two_proportion_z,two_proportion_z,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_visit.ci_method,newcombe,newcombe,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_visit.unit,pp,pp,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_conversion.diff_value,0.4653348219687158,0.465 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_conversion.diff,0.4653348219687158,0.465 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.womens_conversion.ci_lo,0.0758756619332498,0.076 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_conversion.ci_hi,0.8704878539504829,0.870 pp,pp,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_conversion.ci,"[0.0758756619332498, 0.8704878539504829]","[0.076 pp, 0.870 pp]",pp,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.womens_conversion.p_raw,0.0187200347465738,0.0187,p-value,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.womens_conversion.p_holm,0.0247908992552499,0.0248,p-value,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.womens_conversion.n_treat,4277,"4,277",rows,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_conversion.n_control,4261,"4,261",rows,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_conversion.mean_treat,0.0107552022445639,1.08%,share,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_conversion.mean_control,0.0061018540248767,0.61%,share,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_conversion.method,two_proportion_z,two_proportion_z,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_conversion.ci_method,newcombe,newcombe,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_conversion.unit,pp,pp,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_spend.diff_value,0.772219679584897,0.772 USD,USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_spend.diff,0.772219679584897,0.772 USD,USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.womens_spend.ci_lo,0.268523138999981,0.269 USD,USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_spend.ci_hi,1.275916220169813,1.276 USD,USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_spend.ci,"[0.268523138999981, 1.275916220169813]","[0.269 USD, 1.276 USD]",USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.womens_spend.p_raw,0.0026624177338884,0.0027,p-value,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.womens_spend.p_holm,0.0079872532016654,0.0080,p-value,results/estimates_primary.csv,scripts/03_primary.py,30_primary
+est.womens_spend.n_treat,4277,"4,277",rows,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_spend.n_control,4261,"4,261",rows,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_spend.mean_treat,1.2401215805471124,1.240 USD,USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_spend.mean_control,0.4679019009622154,0.468 USD,USD per randomized row,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_spend.method,welch_t,welch_t,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_spend.ci_method,welch_t,welch_t,text,results/estimates_primary.csv,scripts/03_primary.py,
+est.womens_spend.unit,USD per randomized row,USD per randomized row,text,results/estimates_primary.csv,scripts/03_primary.py,
+decomp.mens.A.total,0.5341398732691858,0.534 USD,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.mens.A.conversion_part,0.519577216268136,0.520 USD,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.mens.A.basket_part,0.0145626570010514,0.015 USD,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.mens.A.conversion_share,0.9727362480694064,97.27%,share,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.mens.A.basket_share,0.0272637519305967,2.73%,share,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.mens.A.residual,1.7763568394002505e-15,1.78e-15,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,
+decomp.mens.B.total,0.5341398732691858,0.534 USD,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.mens.B.conversion_part,0.503894354882388,0.504 USD,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.mens.B.basket_part,0.0302455183867995,0.030 USD,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.mens.B.conversion_share,0.9433752844518402,94.34%,share,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.mens.B.basket_share,0.056624715548163,5.66%,share,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.mens.B.residual,1.7763568394002505e-15,1.78e-15,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,
+decomp.womens.A.total,0.772219679584897,0.772 USD,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.womens.A.conversion_part,0.5365512816787156,0.537 USD,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.womens.A.basket_part,0.2356683979061831,0.236 USD,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.womens.A.conversion_share,0.6948168971388248,69.48%,share,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.womens.A.basket_share,0.3051831028611775,30.52%,share,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.womens.A.residual,1.7763568394002505e-15,1.78e-15,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,
+decomp.womens.B.total,0.772219679584897,0.772 USD,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.womens.B.conversion_part,0.3568276902321909,0.357 USD,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.womens.B.basket_part,0.4153919893527079,0.415 USD,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.womens.B.conversion_share,0.4620805447796952,46.21%,share,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.womens.B.basket_share,0.537919455220307,53.79%,share,results/decomposition.csv,scripts/04_decomposition.py,40_decomposition
+decomp.womens.B.residual,1.7763568394002505e-15,1.78e-15,USD per randomized row,results/decomposition.csv,scripts/04_decomposition.py,
+h2h.visit.diff,3.155984562806455,3.156 pp,pp,results/sensitivity_head_to_head.csv,scripts/05_sensitivity.py,50_secondary_robustness
+h2h.visit.ci,"[1.5609131774069025, 4.750361991772503]","[1.561 pp, 4.750 pp]",pp,results/sensitivity_head_to_head.csv,scripts/05_sensitivity.py,50_secondary_robustness
+h2h.visit.p_raw,0.0001058148677403,0.0001,p-value,results/sensitivity_head_to_head.csv,scripts/05_sensitivity.py,50_secondary_robustness
+h2h.conversion.diff,0.1917879191718615,0.192 pp,pp,results/sensitivity_head_to_head.csv,scripts/05_sensitivity.py,50_secondary_robustness
+h2h.conversion.ci,"[-0.2703454660059936, 0.6589132113212142]","[-0.270 pp, 0.659 pp]",pp,results/sensitivity_head_to_head.csv,scripts/05_sensitivity.py,50_secondary_robustness
+h2h.conversion.p_raw,0.4101791464495191,0.4102,p-value,results/sensitivity_head_to_head.csv,scripts/05_sensitivity.py,50_secondary_robustness
+h2h.spend.diff,-0.2380798063157112,-0.238 USD,USD per randomized row,results/sensitivity_head_to_head.csv,scripts/05_sensitivity.py,50_secondary_robustness
+h2h.spend.ci,"[-0.7960322155930428, 0.3198726029616203]","[-0.796 USD, 0.320 USD]",USD per randomized row,results/sensitivity_head_to_head.csv,scripts/05_sensitivity.py,50_secondary_robustness
+h2h.spend.p_raw,0.4029278129881507,0.4029,p-value,results/sensitivity_head_to_head.csv,scripts/05_sensitivity.py,50_secondary_robustness
+dedup.mens_visit.diff,8.529771273261359,8.530 pp,pp,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,50_secondary_robustness
+dedup.mens_visit.p_raw,5.233128157543441e-26,<0.0001,p-value,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,
+dedup.mens_conversion.diff,0.6927540336670768,0.693 pp,pp,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,50_secondary_robustness
+dedup.mens_conversion.p_raw,0.0019345327195059,0.0019,p-value,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,
+dedup.mens_spend.diff,0.5634120075011887,0.563 USD,USD per randomized row,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,50_secondary_robustness
+dedup.mens_spend.p_raw,0.013515818673972,0.0135,p-value,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,
+dedup.womens_visit.diff,5.228662316948669,5.229 pp,pp,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,50_secondary_robustness
+dedup.womens_visit.p_raw,1.1930372805587178e-11,<0.0001,p-value,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,
+dedup.womens_conversion.diff,0.490897944437241,0.491 pp,pp,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,50_secondary_robustness
+dedup.womens_conversion.p_raw,0.0205332587309619,0.0205,p-value,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,
+dedup.womens_spend.diff,0.8194802431075264,0.819 USD,USD per randomized row,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,50_secondary_robustness
+dedup.womens_spend.p_raw,0.0028464337578334,0.0028,p-value,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,
+dedup.rows_after,11975,"11,975",rows,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,50_secondary_robustness
+dedup.rows_dropped,824,824,rows,results/sensitivity_dedup.csv,scripts/05_sensitivity.py,50_secondary_robustness
+tail.winsorize_spend_p99.mens_vs_no_email.diff,0.0,0.000 USD,USD per randomized row,results/sensitivity_spend_tail.csv,scripts/05_sensitivity.py,
+tail.winsorize_spend_p99.mens_vs_no_email.p_raw,,,p-value,results/sensitivity_spend_tail.csv,scripts/05_sensitivity.py,
+tail.winsorize_spend_p99.womens_vs_no_email.diff,0.0,0.000 USD,USD per randomized row,results/sensitivity_spend_tail.csv,scripts/05_sensitivity.py,
+tail.winsorize_spend_p99.womens_vs_no_email.p_raw,,,p-value,results/sensitivity_spend_tail.csv,scripts/05_sensitivity.py,
+tail.winsorize_spend_p99.mens_vs_womens.diff,0.0,0.000 USD,USD per randomized row,results/sensitivity_spend_tail.csv,scripts/05_sensitivity.py,
+tail.winsorize_spend_p99.mens_vs_womens.p_raw,,,p-value,results/sensitivity_spend_tail.csv,scripts/05_sensitivity.py,
+tail.drop_spend_499.mens_vs_no_email.diff,0.5341398732691858,0.534 USD,USD per randomized row,results/sensitivity_spend_tail.csv,scripts/05_sensitivity.py,50_secondary_robustness
+tail.drop_spend_499.mens_vs_no_email.p_raw,0.0123954496276249,0.0124,p-value,results/sensitivity_spend_tail.csv,scripts/05_sensitivity.py,
+tail.drop_spend_499.womens_vs_no_email.diff,0.772219679584897,0.772 USD,USD per randomized row,results/sensitivity_spend_tail.csv,scripts/05_sensitivity.py,50_secondary_robustness
+tail.drop_spend_499.womens_vs_no_email.p_raw,0.0026624177338884,0.0027,p-value,results/sensitivity_spend_tail.csv,scripts/05_sensitivity.py,
+tail.drop_spend_499.mens_vs_womens.diff,-0.2380798063157112,-0.238 USD,USD per randomized row,results/sensitivity_spend_tail.csv,scripts/05_sensitivity.py,50_secondary_robustness
+tail.drop_spend_499.mens_vs_womens.p_raw,0.4029278129881507,0.4029,p-value,results/sensitivity_spend_tail.csv,scripts/05_sensitivity.py,
+adj.mens_visit.estimate,8.261039780294322,8.261 pp,pp,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,50_secondary_robustness
+adj.mens_visit.ci,"[6.796675951365951, 9.725403609222692]","[6.797 pp, 9.725 pp]",pp,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.mens_visit.p_value,2.0296778244501897e-28,<0.0001,p-value,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.womens_visit.estimate,5.140429921421866,5.140 pp,pp,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,50_secondary_robustness
+adj.womens_visit.ci,"[3.74150660191192, 6.5393532409318125]","[3.742 pp, 6.539 pp]",pp,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.womens_visit.p_value,5.93320325084902e-13,<0.0001,p-value,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.h2h_visit.estimate,3.120609858872455,3.121 pp,pp,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.h2h_visit.ci,"[1.5473524681519637, 4.693867249592946]","[1.547 pp, 4.694 pp]",pp,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.h2h_visit.p_value,0.0001011873184281,0.0001,p-value,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.mens_conversion.estimate,0.6619326066666256,0.662 pp,pp,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,50_secondary_robustness
+adj.mens_conversion.ci,"[0.2527653605841868, 1.0710998527490645]","[0.253 pp, 1.071 pp]",pp,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.mens_conversion.p_value,0.0015204974318356,0.0015,p-value,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.womens_conversion.estimate,0.4715139582522175,0.472 pp,pp,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,50_secondary_robustness
+adj.womens_conversion.ci,"[0.0829097636966429, 0.8601181528077919]","[0.083 pp, 0.860 pp]",pp,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.womens_conversion.p_value,0.0174008014188089,0.0174,p-value,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.h2h_conversion.estimate,0.1904186484144081,0.190 pp,pp,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.h2h_conversion.ci,"[-0.2669257681904311, 0.6477630650192473]","[-0.267 pp, 0.648 pp]",pp,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.h2h_conversion.p_value,0.4144657372091636,0.4145,p-value,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.mens_spend.estimate,0.5382185151505562,0.538 USD,USD per randomized row,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,50_secondary_robustness
+adj.mens_spend.ci,"[0.1213570266576307, 0.9550800036434816]","[0.121 USD, 0.955 USD]",USD per randomized row,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.mens_spend.p_value,0.011388380081044,0.0114,p-value,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.womens_spend.estimate,0.7762408941702439,0.776 USD,USD per randomized row,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,50_secondary_robustness
+adj.womens_spend.ci,"[0.2712350786386253, 1.2812467097018625]","[0.271 USD, 1.281 USD]",USD per randomized row,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.womens_spend.p_value,0.0025898007307689,0.0026,p-value,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.h2h_spend.estimate,-0.2380223790196877,-0.238 USD,USD per randomized row,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.h2h_spend.ci,"[-0.7969978167220423, 0.3209530586826669]","[-0.797 USD, 0.321 USD]",USD per randomized row,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+adj.h2h_spend.p_value,0.4039399770544357,0.4039,p-value,results/sensitivity_adjusted.csv,scripts/05_sensitivity.py,
+perm.mens_visit.p,9.999000099990002e-05,<0.0001,p-value,results/sensitivity_permutation.csv,scripts/05_sensitivity.py,50_secondary_robustness
+perm.mens_conversion.p,0.0025997400259974,0.0026,p-value,results/sensitivity_permutation.csv,scripts/05_sensitivity.py,
+perm.mens_spend.p,0.0087991200879912,0.0088,p-value,results/sensitivity_permutation.csv,scripts/05_sensitivity.py,
+perm.womens_visit.p,9.999000099990002e-05,<0.0001,p-value,results/sensitivity_permutation.csv,scripts/05_sensitivity.py,
+perm.womens_conversion.p,0.0248975102489751,0.0249,p-value,results/sensitivity_permutation.csv,scripts/05_sensitivity.py,50_secondary_robustness
+perm.womens_spend.p,0.0022997700229977,0.0023,p-value,results/sensitivity_permutation.csv,scripts/05_sensitivity.py,
+perm.h2h_visit.p,0.0003999600039996,0.0004,p-value,results/sensitivity_permutation.csv,scripts/05_sensitivity.py,
+perm.h2h_conversion.p,0.4241575842415758,0.4242,p-value,results/sensitivity_permutation.csv,scripts/05_sensitivity.py,
+perm.h2h_spend.p,0.4091590840915908,0.4092,p-value,results/sensitivity_permutation.csv,scripts/05_sensitivity.py,
+opt.bca_bootstrap.status,not run,not run,text,results/optional_analyses.csv,scripts/05_sensitivity.py,
+opt.extensive_subgroups.status,not run,not run,text,results/optional_analyses.csv,scripts/05_sensitivity.py,
+meta.alpha,0.05,0.05,text,config/analysis.yaml,config/analysis.yaml,00_summary;30_primary
+meta.n_tests,6,6,tests,config/analysis.yaml,config/analysis.yaml,30_primary
+meta.n_permutations,10000,"10,000",permutations,config/analysis.yaml,config/analysis.yaml,50_secondary_robustness
+meta.seed,20261123,20261123,seed,config/analysis.yaml,config/analysis.yaml,50_secondary_robustness

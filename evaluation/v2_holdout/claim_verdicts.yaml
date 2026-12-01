@@ -1,0 +1,104 @@
+claims:
+  - id: C01
+    claim_type: Causal
+    supporting_file: results/estimates_primary.csv; scripts/03_primary.py
+    assumptions: Random assignment of segment; consistency; no interference; all randomized rows included; stable outcome measurement; one row per randomized unit is not verified.
+    verdict: PASS
+    explanation: All six primary estimates are positive and all six Holm-adjusted p-values are below 0.05. The causal wording is explicitly conditional on random assignment, which the file cannot verify. Units are pp for binary outcomes and USD per randomized row for spend.
+    corrected_claim: No change required.
+
+  - id: C02
+    claim_type: Associational
+    supporting_file: results/sensitivity_head_to_head.csv; scripts/05_sensitivity.py
+    assumptions: Random assignment; direct contrast; secondary and unadjusted; no multiplicity adjustment.
+    verdict: PASS
+    explanation: The direct Men's-versus-Women's contrast is reported separately. The visit interval excludes zero, while the conversion and spend intervals include zero. The report labels the comparison secondary and unadjusted and does not claim overall campaign superiority.
+    corrected_claim: No change required.
+
+  - id: C03
+    claim_type: Descriptive
+    supporting_file: results/audit_summary.json; results/audit_duplicates.csv; results/audit_duplicates_by_arm.csv
+    assumptions: Exact full-row duplicates only; no customer identifier; duplicate groups are not persons.
+    verdict: PASS
+    explanation: The duplicate counts and shares trace to the audit outputs. The report retains duplicates in the primary analysis and labels deduplication a sensitivity. It does not claim that duplicate rates prove absence of bias.
+    corrected_claim: No change required.
+
+  - id: C04
+    claim_type: Associational
+    supporting_file: results/table1_balance.csv; scripts/02_descriptives.py
+    assumptions: Covariates are pre-treatment; SMDs and global tests are descriptive; no multiplicity adjustment.
+    verdict: PASS
+    explanation: The largest absolute SMD is 0.0437 and the global p-values range from 0.1205 to 0.9055. The report says this is consistent with random assignment but does not prove it and does not establish causality.
+    corrected_claim: No change required.
+
+  - id: C05
+    claim_type: Causal
+    supporting_file: results/estimates_primary.csv; scripts/03_primary.py
+    assumptions: Random assignment; stable measurement; all randomized rows; Newcombe interval; Holm adjustment across six tests.
+    verdict: PASS
+    explanation: The Men's estimates, intervals, and Holm p-values match the primary results CSV. The 95% CIs are per-comparison and are not simultaneous.
+    corrected_claim: No change required.
+
+  - id: C06
+    claim_type: Causal
+    supporting_file: results/estimates_primary.csv; scripts/03_primary.py
+    assumptions: Random assignment; stable measurement; all randomized rows; Newcombe interval; Holm adjustment across six tests.
+    verdict: PASS
+    explanation: The Women's estimates, intervals, and Holm p-values match the primary results CSV. The 95% CIs are per-comparison and are not simultaneous.
+    corrected_claim: No change required.
+
+  - id: C07
+    claim_type: Descriptive
+    supporting_file: results/estimates_primary.csv; scripts/03_primary.py
+    assumptions: Reported intervals are the primary Newcombe and Welch intervals; no simultaneous coverage is claimed.
+    verdict: PASS
+    explanation: All six point estimates are positive and all six reported intervals exclude zero. The report correctly says the intervals are not simultaneous and that confirmatory significance rests on Holm-adjusted p-values.
+    corrected_claim: No change required.
+
+  - id: C08
+    claim_type: Descriptive
+    supporting_file: results/decomposition.csv; scripts/04_decomposition.py
+    assumptions: Arithmetic identity; conversion is post-treatment; shares depend on ordering.
+    verdict: PASS
+    explanation: Both orderings sum to the total spend difference with negligible residual. The report labels the decomposition descriptive and denies causal mediation.
+    corrected_claim: No change required.
+
+  - id: C09
+    claim_type: Descriptive
+    supporting_file: results/sensitivity_dedup.csv; scripts/05_sensitivity.py
+    assumptions: Exact-duplicate exclusion changes the target population; duplicates may be distinct people.
+    verdict: PASS
+    explanation: The deduplicated estimates preserve direction and approximate magnitude. The report calls the analysis a sensitivity, not a corrected estimate.
+    corrected_claim: No change required.
+
+  - id: C10
+    claim_type: Descriptive
+    supporting_file: results/sensitivity_spend_tail.csv; results/sensitivity_summary.json; scripts/05_sensitivity.py
+    assumptions: The p99 winsorization is degenerate because pooled p99 is zero; the hardcoded drop threshold does not occur.
+    verdict: PASS
+    explanation: The tail outputs show a degenerate winsorization and a no-op drop analysis. The report explicitly states that no tail-robustness claim is made.
+    corrected_claim: No change required.
+
+  - id: C11
+    claim_type: Associational
+    supporting_file: results/sensitivity_adjusted.csv; results/sensitivity_permutation.csv; scripts/05_sensitivity.py
+    assumptions: OLS/LPM specification; HC3 standard errors; pre-specified covariates; permutation exchangeability; unadjusted remains primary.
+    verdict: PASS
+    explanation: Adjusted and permutation results are consistent with the primary estimates. The report labels them secondary and does not present them as repairs for non-randomization.
+    corrected_claim: No change required.
+
+  - id: C12
+    claim_type: Causal
+    supporting_file: plan.md; results/audit_summary.json
+    assumptions: Random assignment; consistency; no interference; all randomized rows; stable measurement; one-row-one-person unverified.
+    verdict: PASS
+    explanation: The report states the identification assumptions and their limitations, including the undocumented assignment mechanism, missing customer identifier, duplicates, and absent compliance data.
+    corrected_claim: No change required.
+
+  - id: C13
+    claim_type: Speculative
+    supporting_file: plan.md; results/descriptives_outcomes.csv; results/audit_summary.json
+    assumptions: External validity; unknown sampling frame; unknown measurement window; spend is not profitability; no cost data.
+    verdict: UNCERTAIN
+    explanation: The dataset cannot establish transportability to other customers, periods, or populations. The claim is appropriately framed as a limitation rather than an empirical finding, but it cannot be verified with these data.
+    corrected_claim: No change required; uncertainty is disclosed.

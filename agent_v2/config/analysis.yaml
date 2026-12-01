@@ -1,0 +1,78 @@
+# Frozen analysis configuration.
+# Change requires an approved revision of plan.md and a decisions.md entry.
+
+dataset:
+  path: data/raw/hillstorm_no_indices.csv
+  sha256: c3464b8cb6802a8e9924af796af3cb99f3296ae478b1b63c1d4a6fe7d794b9dd
+
+arms:
+  column: segment
+  control: No E-Mail
+  treatments:
+    - Mens E-Mail
+    - Womens E-Mail
+
+outcomes:
+  visit:
+    column: visit
+    type: binary
+    unit: pp
+    natural_unit: probability
+  conversion:
+    column: conversion
+    type: binary
+    unit: pp
+    natural_unit: probability
+  spend:
+    column: spend
+    type: continuous
+    unit: USD per randomized row
+    natural_unit: USD
+
+covariates:
+  - recency
+  - history
+  - history_segment
+  - mens
+  - womens
+  - zip_code
+  - newbie
+  - channel
+
+family:
+  alpha: 0.05
+  correction: holm
+  tests:
+    - treatment: Mens E-Mail
+      control: No E-Mail
+      outcome: visit
+    - treatment: Mens E-Mail
+      control: No E-Mail
+      outcome: conversion
+    - treatment: Mens E-Mail
+      control: No E-Mail
+      outcome: spend
+    - treatment: Womens E-Mail
+      control: No E-Mail
+      outcome: visit
+    - treatment: Womens E-Mail
+      control: No E-Mail
+      outcome: conversion
+    - treatment: Womens E-Mail
+      control: No E-Mail
+      outcome: spend
+
+head_to_head:
+  treatment: Mens E-Mail
+  control: Womens E-Mail
+
+seed: 20261123
+permutations: 10000
+
+optional:
+  bca_bootstrap: false
+  extensive_subgroups: false
+
+report:
+  sections_dir: report/sections
+  output: report.md

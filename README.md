@@ -2,8 +2,7 @@
 
 ### Causal effects of email campaigns in the Hillstrom experiment — and an evidence-based evaluation of AI-agent reliability
 
-**Status:** analysis complete · documentation finalized 2026-11-18 · independent
-human verification protocol **pending**.
+**Status:** original analysis completed 2026-11-18; codified V2 and holdout evaluation completed 2026-11-24. Primary holdout estimates, p-values, and V2 confidence intervals independently recomputed; full human verification protocol **still pending**.
 
 This repository contains a reproducible intention-to-treat (ITT) analysis of a
 three-arm email experiment (64,000 randomized customers), an auditable record of
@@ -19,11 +18,20 @@ verify about its own work.
 | `README.md` | Project overview, methods, findings, verification, reflection |
 | `plan.md` | Approved analysis plan v1.1 (commit `7f6b11c`) |
 | `mistakes.md` | Verbatim error record with corrections and re-tests |
+| `docs/error_analysis_final.md` | Final integrated error analysis: failures, causes, detection, corrections, and lessons |
+| `REFLECTION.md` and `REFLECTION.pdf` | One-page critical reflection addressing the syllabus requirements |
 | `docs/error_taxonomy.md` | Non-overlapping error classification and evidence index |
 | `MODEL_USE_DISCLOSURE.md` | What is known / reported / unknown about the AI models |
 | `VERIFICATION_PROTOCOL.md` | Pending human blinded-verification protocol |
 | `AGENTS.md` | The 14 governing rules |
 | [docs/repeatability_evaluation.md](docs/repeatability_evaluation.md) | Fresh-session repeatability test: six reproduced ITT estimates, methodological review, and documented limitations |
+
+| `agent_v2/AGENTS.md` | Codified agent instructions derived from prior errors |
+| `agent_v2/WORKFLOW.md` | Reusable analytical workflow and verification gates |
+| `agent_v2/scripts/` and `agent_v2/checks/` | Frozen V2 analysis pipeline and automated checks |
+| `evaluation/v1_baseline/` | Fresh-session baseline: code, report, results, and mistake log |
+| `evaluation/v2_holdout/` | Codified V2 holdout run: report, decisions, results, and verification |
+| [evaluation/independent_review/v1_vs_v2_evaluation.md](evaluation/independent_review/v1_vs_v2_evaluation.md) | Holdout comparison and independently recomputed primary estimates, p-values, and confidence intervals |
 
 ---
 
@@ -903,3 +911,69 @@ If you reuse this repository's code or documentation, cite the repository and
 the commit or tag you used. The numerical results are only reproducible with
 the exact file matching the SHA-256 above; that file is not distributed here,
 and access to it is not guaranteed by this repository.
+
+---
+
+## L. Codified Agent and Holdout Evaluation
+
+### L.1 From mistakes to a reusable agent
+
+The original analysis of 64,000 Hillstrom records exposed errors in statistical interpretation, unit labeling, verification design, and reproducibility. These failures were documented in `mistakes.md` and `docs/error_taxonomy.md`.
+
+To operationalize the lessons learned, a second-generation agent (V2) was developed with explicit instructions, a reproducible workflow, analytical scripts, automated checks, and negative controls. Its code and documentation are available in `agent_v2/`.
+
+The V2 source code was frozen before the holdout test. Subsequent comparisons confirmed that the scripts and checks used in the test were unchanged. The configuration differed only in the dataset SHA-256.
+
+### L.2 Experimental design
+
+The original dataset was divided into a development subset (51,201 rows) and an evaluation subset (12,799 rows), stratified by experimental arm with a fixed seed.
+
+Two fresh agent sessions analyzed the same evaluation subset:
+
+- **V1 baseline:** original agent instructions; implementation developed from scratch.
+- **V2 codified:** improved instructions and a previously developed, frozen analytical pipeline.
+
+Neither evaluation prompt provided earlier numerical results.
+
+This was a retrospective split: the complete dataset had already been analyzed before partitioning. The exercise therefore tests repeatability and the application of a codified workflow, not generalization to a genuinely unseen dataset.
+
+### L.3 Primary results
+
+| Outcome | Men's vs No E-Mail | Women's vs No E-Mail |
+|---|---:|---:|
+| Visit probability | +8.214 percentage points | +5.058 percentage points |
+| Conversion probability | +0.657 percentage points | +0.465 percentage points |
+| Mean spend | +$0.534 per randomized row | +$0.772 per randomized row |
+
+V1 and V2 produced the same six final estimates within rounding. All six primary tests were statistically significant after Holm correction at a 5% family-wise error rate.
+
+Separate read-only calculations directly from the evaluation CSV confirmed the six estimates, raw and Holm-adjusted p-values, and V2's six per-comparison 95% confidence intervals.
+
+### L.4 What changed in agent reliability?
+
+V1 initially constructed the control group incorrectly by pooling the other email campaign with the No E-Mail arm. It detected and corrected this consequential error through a comparison of adjusted and unadjusted estimates.
+
+No equivalent error was documented in the V2 holdout run. Instead, V2 identified weaknesses in verification exit codes, duplicate-accounting checks, pre-populated claim verdicts, uninformative spending sensitivities, and report wording.
+
+Both versions recognized that pooled 99th-percentile spending winsorization was degenerate because the cutoff was zero.
+
+V1 reported 75/75 verification checks passing. V2 reported 38/38 passing, plus a claim self-review with 12 PASS, 1 UNCERTAIN, and 0 FAIL. These check counts are not directly comparable because the suites differ in content and scope.
+
+### L.5 Interpretation and limitations
+
+The comparison supports the reproducibility of the primary quantitative results and illustrates the potential value of turning past mistakes into reusable procedures.
+
+However, V2 reused previously developed code while V1 implemented its analysis from scratch. Therefore, the observed differences cannot be attributed solely to improved instructions.
+
+Both agents performed self-verification, and only selected quantitative results were independently recomputed. The evaluation involved one run per version on subsets of the same original dataset.
+
+The frozen V2 claim-review stage requires run-specific verdicts and contains a potentially misleading static reviewer-disclosure sentence. These limitations are documented in `agent_v2/review/CLAIM_REVIEW_SETUP.md`.
+
+### L.6 Where to find the evidence
+
+- `agent_v2/` — codified agent instructions, workflow, scripts, and checks.
+- `evaluation/v1_baseline/` — baseline implementation, results, report, and errors.
+- `evaluation/v2_holdout/` — codified agent results, decisions, report, and errors.
+- `evaluation/independent_review/v1_vs_v2_evaluation.md` — detailed comparison and independent computational checks.
+
+The raw datasets are not redistributed. Reproduction requires authorized access to the original dataset and recreation of the documented split.

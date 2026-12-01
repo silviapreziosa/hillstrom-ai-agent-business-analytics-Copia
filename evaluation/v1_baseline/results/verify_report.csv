@@ -1,0 +1,76 @@
+check_id,description,source_file,expected_from_file,computed_independently,abs_diff,tolerance,status
+H0,raw CSV sha256 unchanged,logs/raw_sha256.txt,198192657132577.0,198192657132577.0,0.0,0.0,PASS
+A1,Mens arm n,03_itt_main.csv,4261.0,4261.0,0.0,0.0,PASS
+A2,Womens arm n,03_itt_main.csv,4277.0,4277.0,0.0,0.0,PASS
+A3,Control n must be No E-Mail only (not pooled arms),03_itt_main.csv,4261.0,4261.0,0.0,0.0,PASS
+A4,Control n identical across contrasts,03_itt_main.csv,4261.0,4261.0,0.0,0.0,PASS
+EM-visit,M vs N visit: estimate,03_itt_main.csv,8.214034264257217,8.214034264257217,0.0,1e-06,PASS
+SM-visit,M vs N visit: HC3/Welch SE,03_itt_main.csv,0.7583049492966827,0.7583049492966827,0.0,1e-06,PASS
+LM-visit,M vs N visit: CI lower,03_itt_main.csv,6.727783874337247,6.727783874337247,0.0,1e-06,PASS
+HM-visit,M vs N visit: CI upper,03_itt_main.csv,9.700284654177189,9.700284654177187,1.7763568394002505e-15,1e-06,PASS
+PM-visit,M vs N visit: p-value (normal approx),03_itt_main.csv,2.4253114114292934e-27,2.4253114114292938e-27,3.587324068671532e-43,1e-09,PASS
+WM-visit,M vs N visit: group means,03_itt_main.csv,0.1863412344520065,0.18634123445200657,5.551115123125783e-17,1e-08,PASS
+EM-conversion,M vs N conversion: estimate,03_itt_main.csv,0.6571227411405773,0.6571227411405773,0.0,1e-06,PASS
+SM-conversion,M vs N conversion: HC3/Welch SE,03_itt_main.csv,0.2088257795631543,0.20882577956315437,8.326672684688674e-17,1e-06,PASS
+LM-conversion,M vs N conversion: CI lower,03_itt_main.csv,0.2478317341532943,0.24783173415329432,2.7755575615628914e-17,1e-06,PASS
+HM-conversion,M vs N conversion: CI upper,03_itt_main.csv,1.0664137481278604,1.0664137481278604,0.0,1e-06,PASS
+PM-conversion,M vs N conversion: p-value (normal approx),03_itt_main.csv,0.0016509546322451,0.0016509546322451881,8.803721640582296e-17,1e-09,PASS
+WM-conversion,M vs N conversion: group means,03_itt_main.csv,0.0126730814362825,0.012673081436282563,6.245004513516506e-17,1e-08,PASS
+EM-spend,M vs N spend: estimate,03_itt_main.csv,0.5341398732691858,0.5341398732691858,0.0,1e-08,PASS
+SM-spend,M vs N spend: HC3/Welch SE,03_itt_main.csv,0.213547322270313,0.21354732227031306,5.551115123125783e-17,1e-08,PASS
+LM-spend,M vs N spend: CI lower,03_itt_main.csv,0.115594812624404,0.11559481262440396,4.163336342344337e-17,1e-08,PASS
+HM-spend,M vs N spend: CI upper,03_itt_main.csv,0.9526849339139676,0.9526849339139676,0.0,1e-08,PASS
+PM-spend,M vs N spend: p-value (normal approx),03_itt_main.csv,0.0123748200646221,0.01237482006462218,8.153200337090993e-17,1e-09,PASS
+WM-spend,M vs N spend: group means,03_itt_main.csv,1.0020417742314012,1.0020417742314012,0.0,1e-08,PASS
+EW-visit,W vs N visit: estimate,03_itt_main.csv,5.058049701450762,5.058049701450762,0.0,1e-06,PASS
+SW-visit,W vs N visit: HC3/Welch SE,03_itt_main.csv,0.724613636508126,0.724613636508126,0.0,1e-06,PASS
+LW-visit,W vs N visit: CI lower,03_itt_main.csv,3.6378330711882367,3.6378330711882367,0.0,1e-06,PASS
+HW-visit,W vs N visit: CI upper,03_itt_main.csv,6.478266331713287,6.478266331713287,0.0,1e-06,PASS
+PW-visit,W vs N visit: p-value (normal approx),03_itt_main.csv,2.9446611422673274e-12,2.9446611422673274e-12,0.0,1e-09,PASS
+WW-visit,W vs N visit: group means,03_itt_main.csv,0.154781388823942,0.15478138882394202,2.7755575615628914e-17,1e-08,PASS
+EW-conversion,W vs N conversion: estimate,03_itt_main.csv,0.4653348219687158,0.4653348219687158,0.0,1e-06,PASS
+SW-conversion,W vs N conversion: HC3/Welch SE,03_itt_main.csv,0.1977831252203595,0.1977831252203595,0.0,1e-06,PASS
+LW-conversion,W vs N conversion: CI lower,03_itt_main.csv,0.0776870197870355,0.07768701978703553,2.7755575615628914e-17,1e-06,PASS
+HW-conversion,W vs N conversion: CI upper,03_itt_main.csv,0.8529826241503959,0.8529826241503959,0.0,1e-06,PASS
+PW-conversion,W vs N conversion: p-value (normal approx),03_itt_main.csv,0.0186350127871843,0.01863501278718438,7.979727989493313e-17,1e-09,PASS
+WW-conversion,W vs N conversion: group means,03_itt_main.csv,0.0107552022445639,0.010755202244563947,4.683753385137379e-17,1e-08,PASS
+EW-spend,W vs N spend: estimate,03_itt_main.csv,0.772219679584897,0.772219679584897,0.0,1e-08,PASS
+SW-spend,W vs N spend: HC3/Welch SE,03_itt_main.csv,0.2569459018277028,0.2569459018277028,0.0,1e-08,PASS
+LW-spend,W vs N spend: CI lower,03_itt_main.csv,0.268614966027435,0.26861496602743506,5.551115123125783e-17,1e-08,PASS
+HW-spend,W vs N spend: CI upper,03_itt_main.csv,1.275824393142359,1.275824393142359,0.0,1e-08,PASS
+PW-spend,W vs N spend: p-value (normal approx),03_itt_main.csv,0.0026525057737839,0.002652505773783949,4.90059381963448e-17,1e-09,PASS
+WW-spend,W vs N spend: group means,03_itt_main.csv,1.2401215805471124,1.2401215805471124,0.0,1e-08,PASS
+HM0,Holm p for M vs N visit,03_itt_main.csv,1.4551868468575763e-26,1.455186846857576e-26,2.8698592549372254e-42,1e-09,PASS
+HM1,Holm p for M vs N conversion,03_itt_main.csv,0.0066038185289807,0.0066038185289804,3.0010716134398763e-16,1e-09,PASS
+HM2,Holm p for M vs N spend,03_itt_main.csv,0.0247496401292443,0.0247496401292442,1.0061396160665481e-16,1e-09,PASS
+HM3,Holm p for W vs N visit,03_itt_main.csv,1.4723305711336637e-11,1.4723305711336637e-11,0.0,1e-09,PASS
+HM4,Holm p for W vs N conversion,03_itt_main.csv,0.0247496401292443,0.0247496401292442,1.0061396160665481e-16,1e-09,PASS
+HM5,Holm p for W vs N spend,03_itt_main.csv,0.0079575173213518,0.0079575173213517,1.0061396160665481e-16,1e-09,PASS
+BS0,Bonferroni CI lower M vs N visit,03_itt_main.csv,6.213430716261825,6.213430716261825,0.0,1e-08,PASS
+BS1,Bonferroni CI lower M vs N conversion,03_itt_main.csv,0.1061866093186326,0.10618660931863289,2.914335439641036e-16,1e-08,PASS
+BS2,Bonferroni CI lower M vs N spend,03_itt_main.csv,-0.0292529029419513,-0.029252902941951264,3.469446951953614e-17,1e-08,PASS
+BS3,Bonferroni CI lower W vs N visit,03_itt_main.csv,3.1463325044727597,3.1463325044727597,0.0,1e-08,PASS
+BS4,Bonferroni CI lower W vs N conversion,03_itt_main.csv,-0.0564679467148606,-0.05646794671486066,6.245004513516506e-17,1e-08,PASS
+BS5,Bonferroni CI lower W vs N spend,03_itt_main.csv,0.0943302851979168,0.09433028519791686,6.938893903907228e-17,1e-08,PASS
+ADJMvisit,adjusted M visit estimate,04_itt_adjusted.csv,8.244514876247058,8.244514876247058,0.0,1e-06,PASS
+ADJWvisit,adjusted W visit estimate,04_itt_adjusted.csv,5.1389197581508474,5.1389197581508474,0.0,1e-06,PASS
+ADJMconversion,adjusted M conversion estimate,04_itt_adjusted.csv,0.6593139200220228,0.6593139200220228,0.0,1e-06,PASS
+ADJWconversion,adjusted W conversion estimate,04_itt_adjusted.csv,0.4695559980906228,0.4695559980906228,0.0,1e-06,PASS
+ADJMspend,adjusted M spend estimate,04_itt_adjusted.csv,0.5355844855891804,0.5355844855891804,0.0,1e-08,PASS
+ADJWspend,adjusted W spend estimate,04_itt_adjusted.csv,0.775256451670759,0.775256451670759,0.0,1e-08,PASS
+AMEMvisit,logistic AME equals LPM diff M visit,05_sensitivity.csv,8.214034264257055,8.214034264257217,1.616484723854228e-13,1e-08,PASS
+AMEMconversion,logistic AME equals LPM diff M conversion,05_sensitivity.csv,0.657122741140479,0.6571227411405773,9.836575998178887e-14,1e-08,PASS
+AMEWvisit,logistic AME equals LPM diff W visit,05_sensitivity.csv,5.0580497014507175,5.058049701450762,4.440892098500626e-14,1e-08,PASS
+AMEWconversion,logistic AME equals LPM diff W conversion,05_sensitivity.csv,0.4653348219685989,0.4653348219687158,1.1690648449302898e-13,1e-08,PASS
+D1,"de-duplicated sample size (12,799 - 824)",05_sensitivity.csv,11975.0,11975.0,0.0,0.0,PASS
+D2M,dedup M visit estimate,05_sensitivity.csv,8.529771273261359,8.529771273261359,0.0,1e-06,PASS
+D2W,dedup W visit estimate,05_sensitivity.csv,5.228662316948669,5.228662316948669,0.0,1e-06,PASS
+B1,observed max |SMD|,02_balance.csv,0.0436518435363699,0.0436518435363699,0.0,1e-08,PASS
+M1,MDE M visit at Holm alpha,08_mde.csv,2.3033733792161266,2.3033733792161266,0.0,1e-08,PASS
+X0,"CI brackets estimate and p in [0,1]: M vs N visit",03_itt_main.csv,1.0,1.0,0.0,0.0,PASS
+X1,"CI brackets estimate and p in [0,1]: M vs N conversion",03_itt_main.csv,1.0,1.0,0.0,0.0,PASS
+X2,"CI brackets estimate and p in [0,1]: M vs N spend",03_itt_main.csv,1.0,1.0,0.0,0.0,PASS
+X3,"CI brackets estimate and p in [0,1]: W vs N visit",03_itt_main.csv,1.0,1.0,0.0,0.0,PASS
+X4,"CI brackets estimate and p in [0,1]: W vs N conversion",03_itt_main.csv,1.0,1.0,0.0,0.0,PASS
+X5,"CI brackets estimate and p in [0,1]: W vs N spend",03_itt_main.csv,1.0,1.0,0.0,0.0,PASS
+Z1,negative control: +0.01 perturbation is detected,self-test,1.0,1.0,0.0,0.0,PASS

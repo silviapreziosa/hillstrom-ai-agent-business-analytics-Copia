@@ -1,0 +1,3 @@
+analysis,status,reason
+bca_bootstrap,not run,Disabled by config; required checks prioritized.
+extensive_subgroups,not run,Disabled by config; not part of confirmatory family.

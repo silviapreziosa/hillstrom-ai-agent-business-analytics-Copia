@@ -1,0 +1,29 @@
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{0.25\linewidth}p{0.29\linewidth}p{0.39\linewidth}@{}}
+\toprule
+\textbf{Error or weakness} & \textbf{Location and evidence} & \textbf{Detection and response} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Error or weakness} & \textbf{Location and evidence} & \textbf{Detection and response} \\
+\midrule
+\endhead
+Original probability/percentage-point labeling (M6) & \path{mistakes.md}; \path{docs/error_taxonomy.md} & Independent review identified a unit-label discrepancy; the reported interpretation was corrected without changing the underlying estimate. \\
+\midrule
+Original causal interpretation of spending decomposition (M8) & \path{mistakes.md}; \path{docs/error_taxonomy.md} & Review distinguished an arithmetic identity from causal mediation; unsupported causal language was corrected. \\
+\midrule
+V1 incorrect control group (M1) & \path{evaluation/v1_baseline/scripts/common.py}; \path{evaluation/v1_baseline/scripts/03_itt_main.py}; \path{evaluation/v1_baseline/mistakes.md} & A large discrepancy between adjusted and unadjusted estimates triggered investigation. Two-arm subsetting and control-size assertions corrected the error. \\
+\midrule
+V1 verification regression tests & \path{evaluation/v1_baseline/scripts/verify.py}; \path{evaluation/v1_baseline/mistakes.md} & Checks A3/A4 verify that each comparison uses the No E-Mail control group only. \\
+\midrule
+V2 verification exit-code weakness (M-004, M-006) & \path{agent_v2/checks/run_all_checks.py}; \path{agent_v2/scripts/run_pipeline.py}; \path{evaluation/v2_holdout/mistakes.md} & Code inspection found that success exit codes could coexist with failed checks; actual verification CSV and final-gate JSON were inspected. Frozen code was not changed. \\
+\midrule
+V2 tautological duplicate check (M-005) & \path{agent_v2/checks/run_all_checks.py}; \path{evaluation/v2_holdout/mistakes.md} & An independent raw-CSV recount confirmed duplicate counts; the frozen automated check remained limited. \\
+\midrule
+V2 misleading reviewer-disclosure text (M-009) & \path{agent_v2/scripts/09_claim_review.py}; \path{evaluation/v2_holdout/mistakes.md} & Generated summary text was compared with the actual review process and corrected in the run-specific output. The frozen generator was not modified. \\
+\midrule
+\end{longtable}
+\endgroup

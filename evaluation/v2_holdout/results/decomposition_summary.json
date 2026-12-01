@@ -1,0 +1,11 @@
+{
+  "max_abs_identity_residual": 1.6653345369377348e-15,
+  "max_abs_residual": 1.7763568394002505e-15,
+  "n_rows": 4,
+  "note": "Descriptive only; not causal mediation.",
+  "orderings": [
+    "A",
+    "B"
+  ],
+  "timestamp_utc": "2026-11-24T10:08:59Z"
+}
