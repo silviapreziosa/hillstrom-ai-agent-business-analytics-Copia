@@ -18,7 +18,7 @@ verify about its own work.
 | `README.md` | Project overview, methods, findings, verification, reflection |
 | `plan.md` | Approved analysis plan v1.1 (commit `7f6b11c`) |
 | `mistakes.md` | Verbatim error record with corrections and re-tests |
-| `docs/error_analysis_final.md` and `docs/ERROR_ANALYSIS.pdf` | **Deliverable 3 — Error analysis:** failures, causes, detection, corrections, and lessons |
+| `ERROR_ANALYSIS.md` and `ERROR_ANALYSIS.pdf` (also available in `docs/`) | **Deliverable 3 — Error analysis:** failures, causes, detection, corrections, and lessons |
 | `REFLECTION.md` and `REFLECTION.pdf` | **Deliverable 4 — Reflection** (one page) |
 | `docs/error_taxonomy.md` | Non-overlapping error classification and evidence index |
 | `MODEL_USE_DISCLOSURE.md` | What is known / reported / unknown about the AI models |
