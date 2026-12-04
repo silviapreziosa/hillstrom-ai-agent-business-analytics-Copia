@@ -1,0 +1,14 @@
+=== Stage 07 preliminary verification | run build01_20261124 | 2026-11-24T10:00:29Z ===
+{
+  "mode": "analysis",
+  "timestamp_utc": "2026-11-24T10:00:31Z",
+  "n_checks": 38,
+  "n_pass": 28,
+  "n_fail": 0,
+  "n_pending": 10,
+  "failures": [],
+  "final_gate": false
+}
+
+exit code: 0
+PASS: preliminary analysis checks passed; report and claim checks remain PENDING

@@ -1,0 +1,58 @@
+# Environment and reproducibility log
+
+Recorded: 2026-11-18
+
+## Execution environment
+
+| Item | Value |
+|---|---|
+| OS | macOS-26.2-arm64-arm-64bit-Mach-O |
+| Python | 3.13.9 (Anaconda) |
+| numpy | 2.3.5 |
+| scipy | 1.16.3 |
+| pandas | 2.3.3 |
+| statsmodels | 0.14.5 |
+| matplotlib | 3.10.6 |
+| Random seed | 20261118 |
+| Working directory | /Users/silviapreziosa/my-analysis-blind-test |
+
+## Model information (AGENTS.md rule 5 / rule 14)
+
+| Item | Value |
+|---|---|
+| Agent | OpenCode, Build agent |
+| Model identifier | `opencode/deepseek-v4.1-flash-free` |
+| Provider ID | opencode |
+| Model ID | deepseek-v4.1-flash-free |
+| LLM calls used to compute any number | none |
+
+No language-model output is used as a source for any statistic in this project. Every number is produced by
+the Python scripts in `scripts/` from `data/raw/hillstorm_no_indices.csv`. The model was used only to write
+and run that code. The full session transcript (prompt, plan, approvals, outputs) is retained by the harness;
+this file records the model identity as required.
+
+## Input data
+
+| Item | Value |
+|---|---|
+| File | `data/raw/hillstorm_no_indices.csv` |
+| Bytes | 4,028,958 |
+| Rows (excl. header) | 64,000 |
+| Columns | 12 |
+| SHA-256 | `00a6a868e05a9ffe7382da51629f6d6dce88c5acfc945e79d314ebc78fd3a2c0` |
+| Modified by this project | no (opened read-only; no write operation targets data/raw/) |
+
+## How to reproduce
+
+```
+python3 scripts/00_audit.py
+python3 scripts/01_primary.py
+python3 scripts/02_spend.py
+python3 scripts/03_heterogeneity.py
+python3 scripts/04_business.py
+python3 scripts/05_verify.py
+```
+
+Each script is standalone, reads only `data/raw/hillstorm_no_indices.csv`, writes only into `results/`, and
+prints a run log. Determinism is checked in `scripts/05_verify.py` by re-running the primary scripts and
+comparing output hashes.

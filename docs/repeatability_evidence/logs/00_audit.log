@@ -1,0 +1,109 @@
+==============================================================================
+STAGE 0 - DATA AUDIT
+==============================================================================
+input file      : data/raw/hillstorm_no_indices.csv
+sha256          : 00a6a868e05a9ffe7382da51629f6d6dce88c5acfc945e79d314ebc78fd3a2c0
+expected sha256 : 00a6a868e05a9ffe7382da51629f6d6dce88c5acfc945e79d314ebc78fd3a2c0
+  [PASS] input_hash_matches_plan: 00a6a868e05a9ffe7382da51629f6d6dce88c5acfc945e79d314ebc78fd3a2c0
+
+rows before any manipulation: 64000
+columns: ['recency', 'history_segment', 'history', 'mens', 'womens', 'zip_code', 'newbie', 'channel', 'segment', 'visit', 'conversion', 'spend']
+  [PASS] row_count: 64000 rows
+  [PASS] column_count: 12 columns
+
+missing values per column:
+  recency            0
+  history_segment    0
+  history            0
+  mens               0
+  womens             0
+  zip_code           0
+  newbie             0
+  channel            0
+  segment            0
+  visit              0
+  conversion         0
+  spend              0
+  [PASS] no_missing_values: 0 missing cells
+
+domain checks:
+  [PASS] segment_levels: ['Mens E-Mail', 'No E-Mail', 'Womens E-Mail']
+  [PASS] visit_is_binary: [np.int64(0), np.int64(1)]
+  [PASS] conversion_is_binary: [np.int64(0), np.int64(1)]
+  [PASS] spend_non_negative: min=0.0
+  [PASS] history_positive: min=29.99
+  [PASS] recency_range_1_12: 1-12
+  [PASS] mens_womens_indicators: 0/1
+  [PASS] no_zero_zero_merch: 0 rows with neither mens nor womens purchase
+
+outcome consistency:
+  [PASS] conversion_subset_of_visit: 0 conversions without a visit
+  [PASS] positive_spend_implies_conversion: 0 spenders without conversion
+  [PASS] conversion_implies_positive_spend: 0 converters with zero spend
+  visit-without-conversion rows : 8816 (browsing without purchase; expected)
+
+duplicate records (identical on all 12 fields):
+  rows in a duplicated group : 7634 (11.93% of data)
+  distinct groups with >1 row: 1072  (largest group = 31 rows)
+  reason retained: no customer id exists and 8 of 12 fields are binary/3-level, so exact collisions are expected; dropping them would delete real customers arbitrarily and perturb randomisation.
+
+  duplicate rows by arm (should be ~equal if collisions are incidental):
+    Mens E-Mail     11.75% of arm
+    Womens E-Mail   12.04% of arm
+    No E-Mail       11.99% of arm
+
+  outcome composition of rows inside a duplicated group:
+    conversions inside duplicated groups : 0
+    spenders inside duplicated groups    : 0
+    visit rate inside / outside          : 8.15% / 15.56%
+    -> exact duplicates are confined to zero-conversion rows (a duplicated record must match on `spend`, and spend is 0 for 98.6% of customers). Deduplication is therefore outcome-dependent selection, not a neutral data cleaning step; duplicates are retained (decisions.md D12).
+  [PASS] duplicates_retained_justified: 0 conversions among 7634 rows in duplicated groups; deduplication would select on the outcome
+
+arm sizes:
+  Mens E-Mail      21307 (33.29%)
+  Womens E-Mail    21387 (33.42%)
+  No E-Mail        21306 (33.29%)
+  [PASS] arm_sizes_sum_to_total: 64000 == 64000
+  omnibus arm-size chi-square p = 0.9037 (expect > 0.05 if 1/3 each)
+  [PASS] arm_sizes_balanced: p=0.9037, 1/3 expected = 21333.3
+
+unadjusted outcome descriptives by arm (descriptive only, not the analysis):
+  Mens E-Mail     n= 21307 visit= 18.28% conv= 1.25% spend/cust=$1.4226 spenders=267
+  Womens E-Mail   n= 21387 visit= 15.14% conv= 0.88% spend/cust=$1.0772 spenders=189
+  No E-Mail       n= 21306 visit= 10.62% conv= 0.57% spend/cust=$0.6528 spenders=122
+
+spend distribution (spenders only, n=578):
+  p50 = $80.80
+  p90 = $256.49
+  p95 = $362.20
+  p99 = $499.00
+  p100 = $499.00
+  observations at exactly $499.00 (apparent cap): 12
+  [PASS] spend_cap_documented: 12 rows at $499.00; treated as top-coding, see decisions.md D13
+
+treatment balance vs No E-Mail (standardised mean difference, |SMD|<0.10 = balanced):
+  recency  Mens E-Mail     SMD=+0.00683
+  recency  Womens E-Mail   SMD=+0.00518
+  history  Mens E-Mail     SMD=+0.00761
+  history  Womens E-Mail   SMD=+0.00651
+  mens     Mens E-Mail     SMD=-0.00458
+  mens     Womens E-Mail   SMD=-0.00863
+  womens   Mens E-Mail     SMD=+0.00759
+  womens   Womens E-Mail   SMD=+0.00495
+  newbie   Mens E-Mail     SMD=-0.00089
+  newbie   Womens E-Mail   SMD=+0.00256
+
+  max |SMD| across all covariates/levels = 0.01157
+  [PASS] covariate_balance: max |SMD| = 0.01157 < 0.10
+  covariate-level SMDs exceeding 0.05: 0 of 36
+  chi2 history_segment  p=0.3580
+  chi2 zip_code         p=0.5795
+  chi2 channel          p=0.4580
+  chi2 newbie           p=0.9339
+  chi2 mens             p=0.6717
+  chi2 womens           p=0.7289
+  [PASS] categorical_independence_p_gt_005: min p = 0.3580
+
+==============================================================================
+quality checks: 21 passed, 0 failed
+==============================================================================

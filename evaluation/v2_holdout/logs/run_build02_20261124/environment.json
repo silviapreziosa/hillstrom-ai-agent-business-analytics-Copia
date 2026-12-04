@@ -1,0 +1,10 @@
+{
+  "cwd": "/Users/silviapreziosa/hillstrom-agent-v2/evaluation/v2_run",
+  "executable": "/opt/anaconda3/bin/python3",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+  "project_root": "/Users/silviapreziosa/hillstrom-agent-v2/evaluation/v2_run",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "timestamp_utc": "2026-11-24T10:08:55Z"
+}

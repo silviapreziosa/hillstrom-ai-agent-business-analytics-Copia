@@ -1,0 +1,6 @@
+=== Stage 00 freeze | run build01_20261124 | 2026-11-24T09:58:24Z ===
+raw path: /Users/silviapreziosa/hillstrom-agent-v2/evaluation/v2_run/data/raw/hillstorm_no_indices.csv
+raw sha256: b44152ecec2107e4d92ca333219d8a6c80045f981b876ba42b12d515b2ba10ca
+expected sha256: b44152ecec2107e4d92ca333219d8a6c80045f981b876ba42b12d515b2ba10ca
+plan sha256: e0ca7f1fa8308ae251ec8537523af26a0f21b6533483dca900949354e0083ea2
+PASS: inputs frozen and hashes recorded

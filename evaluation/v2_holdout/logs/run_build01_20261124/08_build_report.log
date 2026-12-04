@@ -1,0 +1,10 @@
+=== Stage 08 build report | run build01_20261124 | 2026-11-24T10:04:26Z ===
+wrote /Users/silviapreziosa/hillstrom-agent-v2/evaluation/v2_run/report.md (15899 chars)
+traceability: 107 keys used, 126 unused
+extracted 13 tagged claims
+PASS: report built; claims extracted; traceability updated
+=== Stage 08 build report | run build01_20261124 | 2026-11-24T10:05:44Z ===
+wrote /Users/silviapreziosa/hillstrom-agent-v2/evaluation/v2_run/report.md (15936 chars)
+traceability: 107 keys used, 126 unused
+extracted 13 tagged claims
+PASS: report built; claims extracted; traceability updated

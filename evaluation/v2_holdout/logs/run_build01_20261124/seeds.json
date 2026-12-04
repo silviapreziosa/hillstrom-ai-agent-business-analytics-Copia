@@ -1,0 +1,5 @@
+{
+  "note": "All stochastic procedures use numpy.random.default_rng(seed).",
+  "permutations": 10000,
+  "seed": 20261123
+}

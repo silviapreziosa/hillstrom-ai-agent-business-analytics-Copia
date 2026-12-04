@@ -68,7 +68,7 @@ Nevertheless, V2 identified weaknesses in its own verification infrastructure:
 
 - Some scripts returned a successful process exit code despite possible verification failures. The agent inspected result files directly instead.
 - The duplicate-accounting check was partly tautological. A separate recount of raw CSV records was performed.
-- Pre-populated claim-review verdicts were discovered and replaced rather than accepted as evidence.
+- Pre-populated claim-review verdicts from an earlier run were discovered and replaced rather than accepted as evidence. Their presence also means the V2 workspace was not fully isolated from earlier results.
 - A generated claim-review summary could imply that a separate reviewer had participated, although none had.
 - An early report draft reversed the interpretation of a spending decomposition; the prose was corrected against the numerical results.
 
@@ -90,7 +90,7 @@ The corrected V1 and frozen V2 produced the same six primary estimates within ro
 
 The main observed difference concerns process reliability: V1 introduced and repaired a major control-definition error, while V2 did not document an equivalent failure and gave more explicit attention to verification and reporting limitations.
 
-However, this is not a controlled estimate of the effect of improved instructions alone. V1 wrote code from scratch, while V2 reused a previously developed pipeline. The split was also retrospective, and the full dataset had already been analyzed.
+However, this is not a controlled estimate of the effect of improved instructions alone. V1 wrote code from scratch, while V2 reused a previously developed pipeline. The split was also retrospective, and the full dataset had already been analyzed. The split itself is reproducible (`evaluation/split/`, seed 20261123), and the run logs and the V2 freeze manifest are in `evaluation/*/logs/` and `evaluation/v2_holdout/frozen_v2_sha256.txt`.
 
 Therefore, the strongest supported conclusion is that the codified workflow reproduced the intended primary results on the evaluation subset, not that it is universally more reliable.
 

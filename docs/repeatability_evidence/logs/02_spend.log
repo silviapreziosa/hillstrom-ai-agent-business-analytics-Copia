@@ -1,0 +1,73 @@
+==============================================================================
+STAGE 2 - SPENDING: TWO-PART DECOMPOSITION, BOOTSTRAP, SENSITIVITY
+==============================================================================
+rows loaded: 64000 (file has 64000 data rows; no rows dropped)
+seed=20261118  bootstrap reps=10000
+
+spend distribution by arm (spenders only):
+  Mens E-Mail     spenders= 267 (1.25%)  mean_all=$1.4226 mean|spend=$113.53 median|spend=$66.98 max=$499.00 skew=18.0
+  Womens E-Mail   spenders= 189 (0.88%)  mean_all=$1.0772 mean|spend=$121.89 median|spend=$94.71 max=$499.00 skew=19.7
+  No E-Mail       spenders= 122 (0.57%)  mean_all=$0.6528 mean|spend=$114.00 median|spend=$88.37 max=$499.00 skew=26.4
+
+two-part decomposition of the per-customer spend effect:
+  boot delta_mean_spend             mean=+0.76884  CI=[+0.48350, +1.05754]
+  boot conv_rate_diff_pp            mean=+0.00680  CI=[+0.00497, +0.00859]
+  boot basket_diff                  mean=-0.51010  CI=[-23.77694, +22.33619]
+  boot marginA_conversion           mean=+0.77172  CI=[+0.54849, +1.00647]
+  boot marginA_basket               mean=-0.00288  CI=[-0.13562, +0.12707]
+  boot marginB_conversion           mean=+0.77527  CI=[+0.54429, +1.03833]
+  boot marginB_basket               mean=-0.00643  CI=[-0.29659, +0.27990]
+  boot mean_spend_spenders_treated  mean=+113.43718  CI=[+100.25158, +127.22410]
+  boot mean_spend_spenders_control  mean=+113.94727  CI=[+95.93832, +133.15824]
+  Mens vs No E-Mail      delta=$+0.7698/customer = conversion margin $+0.7726 + basket margin $-0.0027 (ordering A, residual 0.00e+00)
+                                                = conversion margin $+0.7758 + basket margin $-0.0060 (ordering B, residual -1.11e-16)
+                         p1=0.01253 p0=0.00573  m1=$113.53 m0=$114.00  conversion margin = 100.4% of the total (ordering A)
+  boot delta_mean_spend             mean=+0.42515  CI=[+0.16780, +0.68012]
+  boot conv_rate_diff_pp            mean=+0.00312  CI=[+0.00152, +0.00475]
+  boot basket_diff                  mean=+7.75892  CI=[-15.87141, +31.27740]
+  boot marginA_conversion           mean=+0.38071  CI=[+0.18238, +0.59076]
+  boot marginA_basket               mean=+0.04444  CI=[-0.08836, +0.18060]
+  boot marginB_conversion           mean=+0.35648  CI=[+0.17118, +0.56135]
+  boot marginB_basket               mean=+0.06867  CI=[-0.13905, +0.27744]
+  boot mean_spend_spenders_treated  mean=+122.04543  CI=[+107.28242, +137.43218]
+  boot mean_spend_spenders_control  mean=+114.28652  CI=[+96.76960, +133.48730]
+  Womens vs No E-Mail    delta=$+0.4244/customer = conversion margin $+0.3792 + basket margin $+0.0452 (ordering A, residual 0.00e+00)
+                                                = conversion margin $+0.3547 + basket margin $+0.0697 (ordering B, residual -5.55e-17)
+                         p1=0.00884 p0=0.00573  m1=$121.89 m0=$114.00  conversion margin = 89.4% of the total (ordering A)
+
+mean spend among spenders, difference (SECONDARY, conditions on a post-treatment outcome):
+  Mens vs No E-Mail      n1=267 n0=122 $113.53 vs $114.00 diff=$-0.48 se=$11.56 p=0.967
+  Womens vs No E-Mail    n1=189 n0=122 $121.89 vs $114.00 diff=$+7.89 se=$12.09 p=0.514
+
+------------------------------------------------------------------------------
+SENSITIVITY ANALYSES
+------------------------------------------------------------------------------
+  baseline: n=64,000 rows, nothing dropped
+  winsorised spend at $362.20 (p95 among spenders): n_before=64000 -> n_after=64000 (rows retained), 28 values capped
+  drop observations at exactly $499.00: n_before=64000 -> n_after=63988 (12 rows dropped; reason: suspected top-coding, decisions.md D13)
+    dropped rows by arm: Mens E-Mail=6, Womens E-Mail=4, No E-Mail=2
+  deduplicate exact records (keep first): n_before=64000 -> n_after=57438 (6562 rows dropped; reason: sensitivity only, duplicates retained in primary per D12)
+
+  sensitivity summary (estimate; % change vs baseline):
+    baseline               Mens E-Mail vs No E-Mail visit      +0.0766 (+0.0%)  p=2.774e-113
+    baseline               Mens E-Mail vs No E-Mail conversion +0.0068 (+0.0%)  p=1.473e-13
+    baseline               Mens E-Mail vs No E-Mail spend      +0.7698 (+0.0%)  p=1.158e-07
+    baseline               Womens E-Mail vs No E-Mail visit      +0.0452 (+0.0%)  p=1.941e-44
+    baseline               Womens E-Mail vs No E-Mail conversion +0.0031 (+0.0%)  p=1.559e-04
+    baseline               Womens E-Mail vs No E-Mail spend      +0.4244 (+0.0%)  p=1.129e-03
+    winsorised_p95_spenders Mens E-Mail vs No E-Mail spend      +0.7374 (-4.2%)  p=3.871e-08
+    winsorised_p95_spenders Womens E-Mail vs No E-Mail spend      +0.4135 (-2.6%)  p=6.564e-04
+    drop_499_cap           Mens E-Mail vs No E-Mail spend      +0.6765 (-12.1%)  p=1.707e-07
+    drop_499_cap           Womens E-Mail vs No E-Mail spend      +0.3781 (-10.9%)  p=1.253e-03
+    deduplicated           Mens E-Mail vs No E-Mail visit      +0.0787 (+2.8%)  p=6.471e-102
+    deduplicated           Mens E-Mail vs No E-Mail conversion +0.0075 (+10.6%)  p=2.003e-13
+    deduplicated           Mens E-Mail vs No E-Mail spend      +0.8512 (+10.6%)  p=1.369e-07
+    deduplicated           Womens E-Mail vs No E-Mail visit      +0.0456 (+0.9%)  p=1.743e-38
+    deduplicated           Womens E-Mail vs No E-Mail conversion +0.0035 (+11.3%)  p=1.605e-04
+    deduplicated           Womens E-Mail vs No E-Mail spend      +0.4726 (+11.4%)  p=1.152e-03
+
+  collinearity check: history continuous vs history_segment categorical (adjusted spend model)
+    Mens vs No E-Mail      history-continuous T=+0.7669 (p=1.253e-07) | history_segment-categorical T=+0.7653 (p=1.390e-07)
+    Womens vs No E-Mail    history-continuous T=+0.4246 (p=1.113e-03) | history_segment-categorical T=+0.4254 (p=1.125e-03)
+
+  design-effect note: identical-record collisions (11.9% of rows) cannot bias a randomised comparison, because they are spread evenly across arms (see 00_duplicates.csv).

@@ -20,3 +20,6 @@ script,run_id,timestamp_utc,exit_code
 06_balance_and_robustness.py,main-analysis-2026-11-18,20261118T133635Z,0
 08_reconcile_and_report.py,main-analysis-2026-11-18,20261118T133639Z,0
 08_reconcile_and_report.py,m10-source-fix-2026-11-18,20261118T143125Z,0
+09_exploratory_head_to_head.py,review-2026-12-04,20261204T212700Z,0
+10_figure_primary_effects.py,review-2026-12-04,20261204T212701Z,0
+09_exploratory_head_to_head.py,review-2026-12-04-spend,20261204T213404Z,0

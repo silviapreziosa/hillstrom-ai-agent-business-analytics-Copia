@@ -1,0 +1,9 @@
+independent rows: 12799
+independent unique rows: 11975
+independent excess duplicates: 824
+independent duplicate groups: 410
+independent largest group: 10
+audit excess: 824
+audit groups: 410
+audit largest: 10
+all match: True

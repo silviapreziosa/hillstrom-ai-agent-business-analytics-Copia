@@ -1,0 +1,117 @@
+{
+  "run_id": "build02_20261124",
+  "started_utc": "2026-11-24T10:08:54Z",
+  "stages": [
+    {
+      "stage": "00_freeze.py",
+      "started_utc": "2026-11-24T10:08:54Z",
+      "finished_utc": "2026-11-24T10:08:55Z",
+      "exit_code": 0,
+      "stdout_chars": 450,
+      "stderr_chars": 0
+    },
+    {
+      "stage": "01_audit.py",
+      "started_utc": "2026-11-24T10:08:55Z",
+      "finished_utc": "2026-11-24T10:08:55Z",
+      "exit_code": 0,
+      "stdout_chars": 564,
+      "stderr_chars": 0
+    },
+    {
+      "stage": "02_descriptives.py",
+      "started_utc": "2026-11-24T10:08:55Z",
+      "finished_utc": "2026-11-24T10:08:57Z",
+      "exit_code": 0,
+      "stdout_chars": 3566,
+      "stderr_chars": 0
+    },
+    {
+      "stage": "03_primary.py",
+      "started_utc": "2026-11-24T10:08:57Z",
+      "finished_utc": "2026-11-24T10:08:58Z",
+      "exit_code": 0,
+      "stdout_chars": 2161,
+      "stderr_chars": 0
+    },
+    {
+      "stage": "04_decomposition.py",
+      "started_utc": "2026-11-24T10:08:58Z",
+      "finished_utc": "2026-11-24T10:08:59Z",
+      "exit_code": 0,
+      "stdout_chars": 2062,
+      "stderr_chars": 0
+    },
+    {
+      "stage": "05_sensitivity.py",
+      "started_utc": "2026-11-24T10:08:59Z",
+      "finished_utc": "2026-11-24T10:09:07Z",
+      "exit_code": 0,
+      "stdout_chars": 9320,
+      "stderr_chars": 0
+    },
+    {
+      "stage": "06_traceability.py",
+      "started_utc": "2026-11-24T10:09:07Z",
+      "finished_utc": "2026-11-24T10:09:08Z",
+      "exit_code": 0,
+      "stdout_chars": 110,
+      "stderr_chars": 0
+    },
+    {
+      "stage": "07_verify.py",
+      "started_utc": "2026-11-24T10:09:08Z",
+      "finished_utc": "2026-11-24T10:09:10Z",
+      "exit_code": 0,
+      "stdout_chars": 360,
+      "stderr_chars": 0
+    },
+    {
+      "stage": "08_build_report.py",
+      "started_utc": "2026-11-24T10:09:10Z",
+      "finished_utc": "2026-11-24T10:09:11Z",
+      "exit_code": 0,
+      "stdout_chars": 291,
+      "stderr_chars": 0
+    },
+    {
+      "stage": "09_claim_review.py",
+      "started_utc": "2026-11-24T10:09:11Z",
+      "finished_utc": "2026-11-24T10:09:12Z",
+      "exit_code": 0,
+      "stdout_chars": 14320,
+      "stderr_chars": 0
+    },
+    {
+      "stage": "10_final_gate.py",
+      "started_utc": "2026-11-24T10:09:12Z",
+      "finished_utc": "2026-11-24T10:09:13Z",
+      "exit_code": 0,
+      "stdout_chars": 296,
+      "stderr_chars": 0
+    },
+    {
+      "stage": "11_finalize_review.py",
+      "started_utc": "2026-11-24T10:09:13Z",
+      "finished_utc": "2026-11-24T10:09:14Z",
+      "exit_code": 0,
+      "stdout_chars": 156,
+      "stderr_chars": 0
+    }
+  ],
+  "status": "complete",
+  "finished_utc": "2026-11-24T10:09:14Z",
+  "raw_sha256": "b44152ecec2107e4d92ca333219d8a6c80045f981b876ba42b12d515b2ba10ca",
+  "final_gate": {
+    "exit_code": 0,
+    "failures": [],
+    "final_gate": true,
+    "mode": "full",
+    "n_checks": 38,
+    "n_fail": 0,
+    "n_pass": 38,
+    "n_pending": 0,
+    "run_id": "build02_20261124",
+    "timestamp_utc": "2026-11-24T10:09:13Z"
+  }
+}

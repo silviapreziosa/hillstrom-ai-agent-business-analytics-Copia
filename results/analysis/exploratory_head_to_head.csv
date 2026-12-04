@@ -1,0 +1,4 @@
+pair,outcome,status,n_mens,n_womens,count_mens,count_womens,estimate_probability,estimate_pp,se_pp,ci_lo_pp,ci_hi_pp,nominal_p,estimate_usd,se_usd,welch_df,ci_lo_usd,ci_hi_usd
+Mens E-Mail minus Womens E-Mail,visit,exploratory (nominal p; not in Holm family),21307,21387,3894,3238,0.03135645706447826,3.135645706447826,0.36079163153119004,2.428507102723248,3.842784310172404,3.592136337990252e-18,,,,,
+Mens E-Mail minus Womens E-Mail,conversion,exploratory (nominal p; not in Holm family),21307,21387,267,189,0.003693949008530437,0.3693949008530437,0.0995138832370407,0.17435127374671971,0.5644385279593677,0.0002056331622177284,,,,,
+Mens E-Mail minus Womens E-Mail,spend,exploratory (nominal p; not in Holm family),21307,21387,,,,,,,,0.03046865118529935,0.3454149399579398,0.1596174148416542,41584.58848320839,0.032561449626095085,0.6582684302897845

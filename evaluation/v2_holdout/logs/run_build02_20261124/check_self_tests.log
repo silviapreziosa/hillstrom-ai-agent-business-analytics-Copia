@@ -1,0 +1,32 @@
+=== check_units.py ===
+PASS: correct unit conversion accepted
+PASS: incorrect unit conversion detected
+PASS: correct report label accepted
+PASS: mislabeled report value detected
+PASS: wrong report unit detected
+=== check_decomposition.py ===
+PASS: correct decomposition accepted (total=1.40)
+PASS: incorrect decomposition detected
+PASS: ordering A accepted (total=1.40)
+PASS: ordering A conversion corruption detected
+PASS: ordering A basket corruption detected
+PASS: ordering B accepted (total=1.40)
+PASS: ordering B conversion corruption detected
+PASS: ordering B basket corruption detected
+NOTE: numerical identity does not establish causal mediation
+=== check_counts.py ===
+PASS: conserved counts accepted
+PASS: non-conserved counts detected
+PASS: duplicate accounting accepted
+PASS: bad duplicate accounting detected
+=== check_intervals.py ===
+PASS: valid interval accepted
+PASS: reversed interval detected
+PASS: true containment accepted
+PASS: false containment detected
+PASS: valid rounding accepted
+PASS: rounding mismatch detected
+=== check_semantics.py ===
+PASS: warning scan returned 4 hits
+PASS: untraceable numeral detected
+PASS: traceable numeral accepted

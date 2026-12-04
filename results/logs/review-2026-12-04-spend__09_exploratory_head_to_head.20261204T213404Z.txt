@@ -1,0 +1,7 @@
+[rows] visit: n_mens=21307, n_womens=21387; no rows dropped
+[rows] conversion: n_mens=21307, n_womens=21387; no rows dropped
+[rows] spend: read 64000 rows; kept the two compared arms (Mens 21307, Womens 21387); No E-Mail rows not used in this contrast
+visit: +3.1356 pp [+2.4285, +3.8428], nominal p=3.59e-18
+conversion: +0.3694 pp [+0.1744, +0.5644], nominal p=0.000206
+spend: +0.345415 USD [+0.032561, +0.658268], nominal p=0.0305
+wrote results/analysis/exploratory_head_to_head.csv

@@ -1,0 +1,31 @@
+==============================================================================
+STAGE 4 - BUSINESS TRANSLATION
+==============================================================================
+source of every number below: results/01_primary.csv (script 01_primary.py) and
+results/01_headtohead.csv. No estimate is recomputed here.
+
+campaign cost is NOT in the dataset, so return on investment cannot be computed. What can be
+computed is gross revenue per e-mail sent, which is the breakeven unit cost before any margin.
+  Mens vs No E-Mail      incremental visits per 100,000 targeted                            +7658.96 [+6995.32, +8322.59]
+  Mens vs No E-Mail      visit: effect per customer (pp)                                       +7.66 [+7.00, +8.32]
+  Mens vs No E-Mail      incremental orders per 100,000 targeted                             +680.50 [+500.01, +860.99]
+  Mens vs No E-Mail      conversion: effect per customer (pp)                                  +0.68 [+0.50, +0.86]
+  Mens vs No E-Mail      incremental revenue per 100,000 targeted                          +76982.72 [+48514.24, +105451.19]
+  Mens vs No E-Mail      gross revenue per e-mail sent (= breakeven unit cost)                 +0.77 [+0.49, +1.05]
+  Mens vs No E-Mail      incremental revenue per 1,000,000 targeted                       +769827.16 [+485142.45, +1054511.86]
+  Mens vs No E-Mail      spend: effect per customer ($/customer)                               +0.77 [+0.49, +1.05]
+  Womens vs No E-Mail    incremental visits per 100,000 targeted                            +4523.31 [+3889.35, +5157.27]
+  Womens vs No E-Mail    visit: effect per customer (pp)                                       +4.52 [+3.89, +5.16]
+  Womens vs No E-Mail    incremental orders per 100,000 targeted                             +311.11 [+149.86, +472.35]
+  Womens vs No E-Mail    conversion: effect per customer (pp)                                  +0.31 [+0.15, +0.47]
+  Womens vs No E-Mail    incremental revenue per 100,000 targeted                          +42441.22 [+16895.85, +67986.59]
+  Womens vs No E-Mail    gross revenue per e-mail sent (= breakeven unit cost)                 +0.42 [+0.17, +0.68]
+  Womens vs No E-Mail    incremental revenue per 1,000,000 targeted                       +424412.22 [+168958.53, +679865.91]
+  Womens vs No E-Mail    spend: effect per customer ($/customer)                               +0.42 [+0.17, +0.68]
+  Womens vs Mens         visits forgone per 100,000 by sending Women's instead of Men's     -3135.65 [-3842.82, -2428.47]
+  Womens vs Mens         orders forgone per 100,000 by sending Women's instead of Men's      -369.39 [-564.45, -174.34]
+  Womens vs Mens         revenue forgone per 100,000 by sending Women's instead of Men's    -34541.49 [-65826.67, -3256.32]
+
+figures:
+  results/figures/04_forest_primary.png
+  results/figures/04_rates_by_arm.png

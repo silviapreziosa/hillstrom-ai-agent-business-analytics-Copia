@@ -71,15 +71,9 @@ The spend script logs that identical-record collisions “cannot bias a randomis
 
 The high-level method was agreed with the owner during Plan mode, the raw dataset is identical to the original, and the new directory inherited `AGENTS.md`. Thus, the test provides **one conditional repeatability observation** rather than a completely blind prospective benchmark.
 
-## 5. Assessment against the course brief
+## 5. Evidence and preservation
 
-The course brief asks students to submit an analysis and an evidence-based record of AI-agent errors, with grading weights **analysis 50%, reflection 30%, verification 20%**. It also suggests rerunning the same question in a fresh session or with another approved free model and explaining the differences (session 16 November). The present trial supports that second-session comparison. It was **not** required to establish infallibility on an arbitrary new dataset.
-
-**Overall conclusion:** The agent reproduced numerical headline estimates in a fresh session, but its own passing checks did not prevent several unsupported interpretations and documentation inconsistencies. This supports a narrower, empirically grounded claim: **numerical repeatability is not equivalent to reliable autonomous statistical reasoning or generalization to unseen datasets**.
-
-## 6. Evidence and preservation
-
-**Preserve the fresh-session originals as submitted**; do not silently rewrite the trial report to erase errors. This evaluation is an additional human-directed, AI-assisted audit document. The original test directory remains separate from the published project.
+The fresh-session originals were preserved as submitted; the trial report was not rewritten to erase its errors. This evaluation is an additional human-directed, AI-assisted audit document. The original test directory remains separate from the published project.
 
 Primary items reviewed:
 
@@ -90,4 +84,4 @@ Primary items reviewed:
 - `results/02_sensitivity.csv` (p95 winsorization: 28 values changed).
 - Original repository `README.md` primary-effect table, for the cross-session comparison.
 
-**Recommended publication handling:** Add this document to `docs/repeatability_evaluation.md` in the original repository and, separately, archive the fresh-session `report.md` and `decisions.md` under clearly named paths such as `docs/repeatability_evidence/`, if publication and provenance requirements permit. Make a new, accurately scoped documentation commit. Do not alter raw datasets, historical commits, or the original analyses; do not claim independent human sign-off.
+**Availability.** The fresh-session originals are archived unchanged in `docs/repeatability_evidence/` (AGENTS.md, plan, decisions, mistakes, report, scripts, logs and the result files cited above; the raw dataset is not included). The quotations and figures in §3 can be checked there: for example `report.md` line 22 (RPT-1), `decisions.md` line 18 and `report.md` line 78 (RPT-4). No historical commit, raw dataset or original analysis was altered by this review, and no independent human sign-off is claimed.

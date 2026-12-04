@@ -1,0 +1,26 @@
+=== Stage 02 descriptives | run build02_20261124 | 2026-11-24T10:08:57Z ===
+          arm    n  visit_count  visit_rate  conversion_count  conversion_rate  spend_sum  spend_mean  spend_sd  spend_median  spend_max  spend_zero_share  spend_mean_among_converters
+    No E-Mail 4261          444    0.104201                26         0.006102    1993.73    0.467902  8.075334           0.0     384.83          0.993898                    76.681923
+  Mens E-Mail 4261          794    0.186341                54         0.012673    4269.70    1.002042 11.362265           0.0     295.21          0.987327                    79.068519
+Womens E-Mail 4277          662    0.154781                46         0.010755    5304.00    1.240122 14.728095           0.0     362.20          0.989245                   115.304348
+      covariate            level              type    overall    control   global_test  global_p       mens     womens  smd_mens  smd_womens
+        recency                         continuous   5.749121   5.729641 one_way_anova  0.905452   5.760620   5.757073  0.008829    0.007822
+        history                         continuous 236.711078 234.565205 one_way_anova  0.646830 239.496726 236.073697  0.019511    0.006140
+           mens                1            binary   0.544105   0.540483    chi_square  0.807832   0.547524   0.544307  0.014136    0.007674
+         womens                1            binary   0.553481   0.555503    chi_square  0.847139   0.555034   0.549918 -0.000945   -0.011233
+         newbie                1            binary   0.504571   0.494954    chi_square  0.120547   0.516780   0.501987  0.043665    0.014067
+history_segment     1) $0 - $100 categorical_level   0.362841   0.362122    chi_square  0.757730   0.368693   0.357727  0.013646   -0.009155
+history_segment   2) $100 - $200 categorical_level   0.228690   0.236799    chi_square  0.757730   0.220605   0.228665 -0.038563   -0.019249
+history_segment   3) $200 - $350 categorical_level   0.189546   0.185402    chi_square  0.757730   0.189392   0.193827  0.010224    0.021494
+history_segment   4) $350 - $500 categorical_level   0.099930   0.099742    chi_square  0.757730   0.097160   0.102876 -0.008665    0.010387
+history_segment   5) $500 - $750 categorical_level   0.070943   0.066886    chi_square  0.757730   0.073457   0.072481  0.025728    0.021976
+history_segment 6) $750 - $1,000 categorical_level   0.029455   0.030744    chi_square  0.757730   0.030509   0.027122 -0.001362   -0.021611
+history_segment      7) $1,000 + categorical_level   0.018595   0.018306    chi_square  0.757730   0.020183   0.017302  0.013666   -0.007590
+       zip_code            Rural categorical_level   0.148762   0.148322    chi_square  0.469740   0.152546   0.145429  0.011817   -0.008173
+       zip_code        Surburban categorical_level   0.454723   0.455762    chi_square  0.469740   0.460455   0.447978  0.009421   -0.015641
+       zip_code            Urban categorical_level   0.396515   0.395916    chi_square  0.469740   0.386998   0.406593 -0.018273    0.021784
+        channel     Multichannel categorical_level   0.119228   0.116405    chi_square  0.785673   0.118047   0.123217  0.005107    0.020980
+        channel            Phone categorical_level   0.437065   0.440507    chi_square  0.785673   0.432762   0.437924 -0.015616   -0.005205
+        channel              Web categorical_level   0.443707   0.443088    chi_square  0.785673   0.449190   0.438859  0.012275   -0.008519
+max absolute SMD across covariates/arms: 0.0437
+PASS: descriptives written

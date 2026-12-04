@@ -1,0 +1,37 @@
+covariate,contrast,type,mean_treated,mean_control,smd,abs_smd,smd_over_se
+recency,Mens E-Mail vs No E-Mail,continuous,5.773642,5.749695,0.006832,0.006832,0.7051
+recency,Womens E-Mail vs No E-Mail,continuous,5.76785,5.749695,0.00518,0.00518,0.5352
+history,Mens E-Mail vs No E-Mail,continuous,242.835931,240.882653,0.007613,0.007613,0.7858
+history,Womens E-Mail vs No E-Mail,continuous,242.536633,240.882653,0.006511,0.006511,0.6726
+mens,Mens E-Mail vs No E-Mail,continuous,0.550946,0.553224,-0.004582,0.004582,-0.473
+mens,Womens E-Mail vs No E-Mail,continuous,0.548932,0.553224,-0.008631,0.008631,-0.8917
+womens,Mens E-Mail vs No E-Mail,continuous,0.551415,0.547639,0.007589,0.007589,0.7833
+womens,Womens E-Mail vs No E-Mail,continuous,0.550101,0.547639,0.004946,0.004946,0.511
+newbie,Mens E-Mail vs No E-Mail,continuous,0.501525,0.501971,-0.000892,0.000892,-0.0921
+newbie,Womens E-Mail vs No E-Mail,continuous,0.50325,0.501971,0.002557,0.002557,0.2641
+history_segment=1) $0 - $100,Mens E-Mail vs No E-Mail,categorical level,0.36251,0.35727,0.007719,0.007719,
+history_segment=2) $100 - $200,Mens E-Mail vs No E-Mail,categorical level,0.220162,0.226978,-0.011568,0.011568,
+history_segment=3) $200 - $350,Mens E-Mail vs No E-Mail,categorical level,0.191956,0.189806,0.003868,0.003868,
+history_segment=4) $350 - $500,Mens E-Mail vs No E-Mail,categorical level,0.098418,0.09969,-0.003011,0.003011,
+history_segment=5) $500 - $750,Mens E-Mail vs No E-Mail,categorical level,0.074952,0.077537,-0.006887,0.006887,
+"history_segment=6) $750 - $1,000",Mens E-Mail vs No E-Mail,categorical level,0.030225,0.029194,0.004295,0.004295,
+"history_segment=7) $1,000 +",Mens E-Mail vs No E-Mail,categorical level,0.021777,0.019525,0.011197,0.011197,
+history_segment=1) $0 - $100,Womens E-Mail vs No E-Mail,categorical level,0.356946,0.35727,-0.000479,0.000479,
+history_segment=2) $100 - $200,Womens E-Mail vs No E-Mail,categorical level,0.221022,0.226978,-0.010102,0.010102,
+history_segment=3) $200 - $350,Womens E-Mail vs No E-Mail,categorical level,0.194277,0.189806,0.008026,0.008026,
+history_segment=4) $350 - $500,Womens E-Mail vs No E-Mail,categorical level,0.102305,0.09969,0.006136,0.006136,
+history_segment=5) $500 - $750,Womens E-Mail vs No E-Mail,categorical level,0.077711,0.077537,0.00046,0.00046,
+"history_segment=6) $750 - $1,000",Womens E-Mail vs No E-Mail,categorical level,0.027727,0.029194,-0.006236,0.006236,
+"history_segment=7) $1,000 +",Womens E-Mail vs No E-Mail,categorical level,0.020012,0.019525,0.002475,0.002475,
+zip_code=Rural,Mens E-Mail vs No E-Mail,categorical level,0.152204,0.147329,0.009659,0.009659,
+zip_code=Surburban,Mens E-Mail vs No E-Mail,categorical level,0.44591,0.451751,-0.008304,0.008304,
+zip_code=Urban,Mens E-Mail vs No E-Mail,categorical level,0.401887,0.40092,0.001395,0.001395,
+zip_code=Rural,Womens E-Mail vs No E-Mail,categorical level,0.148735,0.147329,0.002799,0.002799,
+zip_code=Surburban,Womens E-Mail vs No E-Mail,categorical level,0.451209,0.451751,-0.00077,0.00077,
+zip_code=Urban,Womens E-Mail vs No E-Mail,categorical level,0.400056,0.40092,-0.001247,0.001247,
+channel=Multichannel,Mens E-Mail vs No E-Mail,categorical level,0.120946,0.122313,-0.002957,0.002957,
+channel=Phone,Mens E-Mail vs No E-Mail,categorical level,0.43366,0.437764,-0.005852,0.005852,
+channel=Web,Mens E-Mail vs No E-Mail,categorical level,0.445394,0.439923,0.007788,0.007788,
+channel=Multichannel,Womens E-Mail vs No E-Mail,categorical level,0.120587,0.122313,-0.003736,0.003736,
+channel=Phone,Womens E-Mail vs No E-Mail,categorical level,0.442044,0.437764,0.006097,0.006097,
+channel=Web,Womens E-Mail vs No E-Mail,categorical level,0.437368,0.439923,-0.00364,0.00364,

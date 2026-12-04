@@ -1,0 +1,23 @@
+=== Stage 01 audit | run build02_20261124 | 2026-11-24T10:08:55Z ===
+pandas shape: (12799, 12); strict csv rows: 12799
+{
+  "n_rows": 12799,
+  "n_columns": 12,
+  "n_missing_cells": 0,
+  "n_invariants": 16,
+  "n_invariants_failed": 0,
+  "duplicate_excess_rows": 824,
+  "duplicate_groups": 410,
+  "arm_counts": {
+    "Womens E-Mail": 4277,
+    "Mens E-Mail": 4261,
+    "No E-Mail": 4261
+  },
+  "strict_csv": {
+    "data_rows": 12799,
+    "bad_width_rows": 0,
+    "duplicate_headers": []
+  },
+  "timestamp_utc": "2026-11-24T10:08:55Z"
+}
+PASS: all data invariants hold

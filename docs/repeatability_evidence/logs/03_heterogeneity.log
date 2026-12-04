@@ -1,0 +1,70 @@
+==============================================================================
+STAGE 3 - EXPLORATORY HETEROGENEITY
+==============================================================================
+rows: 64000 (no drops). Splits: history_segment, channel, newbie, mens, womens, zip_code, recency_group
+recency_group: 1-6 vs 7-12 (median split at recency 6/7)
+design: 7 splits x 2 contrasts x 3 outcomes = 42 interaction tests, BH-FDR at 5%
+status: EXPLORATORY. Not powered for subgroups; results are hypothesis-generating only.
+
+--- split: history_segment (levels: ['1) $0 - $100', '2) $100 - $200', '3) $200 - $350', '4) $350 - $500', '5) $500 - $750', '6) $750 - $1,000', '7) $1,000 +'])
+  Mens vs No E-Mail      visit      interaction F=  1.587 p=0.1463
+  Mens vs No E-Mail      conversion interaction F=  1.272 p=0.2662
+  Mens vs No E-Mail      spend      interaction F=  0.875 p=0.5120
+  Womens vs No E-Mail    visit      interaction F=  0.851 p=0.5303
+  Womens vs No E-Mail    conversion interaction F=  2.255 p=0.0354
+  Womens vs No E-Mail    spend      interaction F=  2.181 p=0.0417
+
+--- split: channel (levels: ['Multichannel', 'Phone', 'Web'])
+  Mens vs No E-Mail      visit      interaction F=  0.224 p=0.7990
+  Mens vs No E-Mail      conversion interaction F=  1.161 p=0.3133
+  Mens vs No E-Mail      spend      interaction F=  1.108 p=0.3303
+  Womens vs No E-Mail    visit      interaction F=  0.030 p=0.9705
+  Womens vs No E-Mail    conversion interaction F=  1.693 p=0.1840
+  Womens vs No E-Mail    spend      interaction F=  1.792 p=0.1667
+
+--- split: newbie (levels: [np.int64(0), np.int64(1)])
+  Mens vs No E-Mail      visit      interaction F=  0.140 p=0.7082
+  Mens vs No E-Mail      conversion interaction F=  0.416 p=0.5187
+  Mens vs No E-Mail      spend      interaction F=  1.728 p=0.1887
+  Womens vs No E-Mail    visit      interaction F=  2.542 p=0.1109
+  Womens vs No E-Mail    conversion interaction F=  6.953 p=0.0084
+  Womens vs No E-Mail    spend      interaction F=  5.621 p=0.0178
+
+--- split: mens (levels: [np.int64(0), np.int64(1)])
+  Mens vs No E-Mail      visit      interaction F=  2.644 p=0.1039
+  Mens vs No E-Mail      conversion interaction F=  1.158 p=0.2818
+  Mens vs No E-Mail      spend      interaction F=  0.988 p=0.3203
+  Womens vs No E-Mail    visit      interaction F= 64.418 p=0.0000
+  Womens vs No E-Mail    conversion interaction F=  4.803 p=0.0284
+  Womens vs No E-Mail    spend      interaction F=  2.139 p=0.1436
+
+--- split: womens (levels: [np.int64(0), np.int64(1)])
+  Mens vs No E-Mail      visit      interaction F=  3.921 p=0.0477
+  Mens vs No E-Mail      conversion interaction F=  0.612 p=0.4339
+  Mens vs No E-Mail      spend      interaction F=  0.292 p=0.5890
+  Womens vs No E-Mail    visit      interaction F= 94.204 p=0.0000
+  Womens vs No E-Mail    conversion interaction F=  7.700 p=0.0055
+  Womens vs No E-Mail    spend      interaction F=  1.009 p=0.3151
+
+--- split: zip_code (levels: ['Rural', 'Surburban', 'Urban'])
+  Mens vs No E-Mail      visit      interaction F=  0.327 p=0.7208
+  Mens vs No E-Mail      conversion interaction F=  0.286 p=0.7514
+  Mens vs No E-Mail      spend      interaction F=  0.023 p=0.9770
+  Womens vs No E-Mail    visit      interaction F=  1.815 p=0.1629
+  Womens vs No E-Mail    conversion interaction F=  0.186 p=0.8306
+  Womens vs No E-Mail    spend      interaction F=  1.538 p=0.2149
+
+--- split: recency_group (levels: ['recency_1-6', 'recency_7-12'])
+  Mens vs No E-Mail      visit      interaction F=  2.785 p=0.0951
+  Mens vs No E-Mail      conversion interaction F=  0.210 p=0.6467
+  Mens vs No E-Mail      spend      interaction F=  0.271 p=0.6028
+  Womens vs No E-Mail    visit      interaction F=  0.874 p=0.3497
+  Womens vs No E-Mail    conversion interaction F=  0.413 p=0.5204
+  Womens vs No E-Mail    spend      interaction F=  0.243 p=0.6223
+
+==============================================================================
+interaction tests surviving BH-FDR 5%: 2 of 42
+  womens           Womens vs No E-Mail    visit      p=3.000e-22 bh=1.260e-20
+  mens             Womens vs No E-Mail    visit      p=1.032e-15 bh=2.167e-14
+
+NOTE: a BH-significant interaction is still exploratory: 42 tests, low power per cell, and no pre-registered hypothesis for any specific cell. No subgroup result is promoted to a headline claim.

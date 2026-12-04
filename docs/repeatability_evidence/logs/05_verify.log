@@ -1,0 +1,47 @@
+==============================================================================
+STAGE 5 - INDEPENDENT VERIFICATION
+==============================================================================
+parsing CSV with the standard library only (no pandas, no statsmodels)
+rows parsed: 64000
+
+V02 descriptives reproduce 00_descriptives.csv
+
+V03-V05 unadjusted estimates, HC3 SEs, CIs and p-values vs results/01_primary.csv
+
+V06 Holm-adjusted p-values
+
+V07 ANCOVA coefficients and HC3 SEs recomputed with an explicit design matrix (numpy only)
+
+V08 Wilson intervals reproduce 01_wilson.csv
+
+V09 two-part identity and total effect consistency
+
+V10 business conversions reproduce 04_business.csv
+  business rows checked: 19
+
+V11 internal consistency
+
+V12 permutation equivalence: explicit label permutation vs hypergeometric
+
+V13 determinism: re-run scripts 01 and 02 and compare output hashes
+  re-running 01_primary.py ...
+  re-running 02_spend.py ...
+
+==============================================================================
+VERIFICATION SUMMARY: 163 passed, 0 failed, out of 163 checks
+  V01a: 1/1 passed   max |diff| = 0.000e+00
+  V01b: 1/1 passed   max |diff| = 0.000e+00
+  V02: 15/15 passed   max |diff| = 3.834e-05
+  V03: 6/6 passed   max |diff| = 1.529e-12
+  V04: 6/6 passed   max |diff| = 7.017e-14
+  V05: 24/24 passed   max |diff| = 1.668e-12
+  V06: 6/6 passed   max |diff| = 0.000e+00
+  V07: 18/18 passed   max |diff| = 1.505e-12
+  V08: 18/18 passed   max |diff| = 1.776e-15
+  V09: 24/24 passed   max |diff| = 1.110e-16
+  V10: 19/19 passed   max |diff| = 1.567e-07
+  V11: 8/8 passed   max |diff| = 6.924e-03
+  V12: 2/2 passed   max |diff| = 4.998e-04
+  V13: 14/14 passed   max |diff| = 0.000e+00
+  V01c: 1/1 passed   max |diff| = 0.000e+00
+==============================================================================

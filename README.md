@@ -2,7 +2,7 @@
 
 ### Causal effects of email campaigns in the Hillstrom experiment - and an evidence-based evaluation of AI-agent reliability
 
-**Status:** original analysis completed 2026-11-18; codified V2 and holdout evaluation completed 2026-11-24. Primary holdout estimates, p-values, and V2 confidence intervals independently recomputed.
+**Status:** original analysis completed 2026-11-18; codified V2 and holdout evaluation completed 2026-11-24. Primary holdout estimates, p-values, and V2 confidence intervals recomputed separately from the agents' scripts. Pre-submission review revisions 2026-12-04 (Reflection, §B theory, §E.5, §K, §L).
 
 This repository contains a reproducible intention-to-treat (ITT) analysis of a
 three-arm email experiment (64,000 randomized customers), an auditable record of
@@ -18,14 +18,14 @@ verify about its own work.
 | `README.md` | Project overview, methods, findings, verification, reflection |
 | `plan.md` | Approved analysis plan v1.1 (commit `7f6b11c`) |
 | `mistakes.md` | Verbatim error record with corrections and re-tests |
-| `docs/error_analysis_final.md` | Final integrated error analysis: failures, causes, detection, corrections, and lessons |
-| `REFLECTION.md` and `REFLECTION.pdf` | One-page critical reflection addressing the syllabus requirements |
+| `docs/error_analysis_final.md` and `docs/ERROR_ANALYSIS.pdf` | **Deliverable 3 — Error analysis:** failures, causes, detection, corrections, and lessons |
+| `REFLECTION.md` and `REFLECTION.pdf` | **Deliverable 4 — Reflection** (one page) |
 | `docs/error_taxonomy.md` | Non-overlapping error classification and evidence index |
 | `MODEL_USE_DISCLOSURE.md` | What is known / reported / unknown about the AI models |
 | `VERIFICATION_PROTOCOL.md` | Pending human blinded-verification protocol |
 | `AGENTS.md` | The 14 governing rules |
 | [docs/repeatability_evaluation.md](docs/repeatability_evaluation.md) | Fresh-session repeatability test: six reproduced ITT estimates, methodological review, and documented limitations |
-
+| `src/` | **Deliverable 1 — Code** of the original agent pipeline (with `agent_v2/` and `evaluation/*/scripts/`) |
 | `agent_v2/AGENTS.md` | Codified agent instructions derived from prior errors |
 | `agent_v2/WORKFLOW.md` | Reusable analytical workflow and verification gates |
 | `agent_v2/scripts/` and `agent_v2/checks/` | Frozen V2 analysis pipeline and automated checks |
@@ -87,6 +87,18 @@ to assignment to No E-Mail, of assignment to (i) the Men's E-Mail campaign and
 - the amount spent,
 
 over the outcome window?
+
+**Theory and what would contradict it** (written down explicitly on
+2026-12-04, after the analysis; `plan.md` v1.1 is left unchanged). The working
+theory is that an email acts as a reminder to recent customers, drawing their
+attention back to the store and increasing their likelihood of visiting and
+purchasing. This predicts positive effects on visits, conversion and average
+spending per randomized customer. A precisely estimated null or negative
+effect on visits would challenge the proposed theory, while an increase in
+visits without meaningful improvements in purchasing outcomes would challenge
+its commercial implications. The theory makes no prediction about which
+campaign performs better. The observed results are consistent with this
+explanation, but do not establish the reminder mechanism itself.
 
 **Design.** Customers were randomized to three arms: Men's E-Mail (n = 21,307),
 No E-Mail (n = 21,306), and Women's E-Mail (n = 21,387). The analysis estimates
@@ -158,7 +170,7 @@ against evidence, including violations.
 | 1. Never modify `data/raw/` | **Met** | SHA-256 logged before/after every run; constant across all runs |
 | 2. Print row counts after every filter/merge/drop | **Met** | `pipeline_log.csv` records loads and the dedup illustration; VT-1 checks 30 events |
 | 3. Every number traceable to `results/` + script | **Met** | Each report names its CSV and generating script; VT-8 reconciles quoted numbers |
-| 4. Follow `plan.md`; ask before changes; list choices | **Met with caveat** | Plan v1.1's confirmatory family and specified robustness checks followed; §14 choice register. The exploratory set was not fully reported: no Mens-vs-Womens or subgroup estimates appear in `results/`. VT-9/VT-10 were added later as verification tests, not method changes |
+| 4. Follow `plan.md`; ask before changes; list choices | **Met with caveat** | Plan v1.1's confirmatory family and specified robustness checks followed; §14 choice register. The exploratory set was only partly reported: the Mens-vs-Womens contrast for visit, conversion and spend was added on 2026-12-04 (§E.5, `src/09`); subgroup (heterogeneity) estimates were not run. VT-9/VT-10 were added later as verification tests, not method changes |
 | 5. Fix seeds; log prompt, output, model name of every model call | **Partial** | Bootstrap seed 42; statistical models logged in `model_log.md`. **No AI model/prompt logging exists** |
 | 6. No causal claims unless the design supports them | **Violated once, corrected** | M8; corrected in `30f1c5f` |
 | 7. Explain method, assumptions, fit before analysis | **Met** | `plan.md` §5 pins formulas, estimands and assumptions |
@@ -168,7 +180,7 @@ against evidence, including violations.
 | 11. No correlation-as-causation without identification | **Violated once, corrected** | Same event as rule 6 (M8) |
 | 12. Record errors, cause, correction, re-test | **Met** | `mistakes.md`; one re-test (E4) remains unresolved and is marked |
 | 13. Do not claim a test passed unless executed and inspected | **Met in final artifacts** | Logs and exit codes match claims; early 2026-11-05 failure log is lost (R1) |
-| 14. Record exact model identifier and execution details | **Not met** | No verified AI model identifier; a runtime-reported identity is disclosed as unverified in `MODEL_USE_DISCLOSURE.md` |
+| 14. Record exact model identifier and execution details | **Not met in the original analysis** | No verified AI model identifier for the original sessions; a runtime-reported identity is disclosed as unverified in `MODEL_USE_DISCLOSURE.md`. The later evaluation runs did record it (`MODEL_USE_DISCLOSURE.md` §9) |
 
 The gap on rules 5 and 14 is itself a documented finding, not an omission from
 this README: the repository records the **statistical** models but not the
@@ -333,6 +345,11 @@ Relative percentages are not percentage points. They are large partly because
 the control baselines are small (visit 10.62%, conversion 0.5726%, mean spend
 $0.65). The absolute effects are the primary scale.
 
+![Six confirmatory ITT contrasts with 95% CIs](results/analysis/figure_primary_effects.png)
+
+*Figure: drawn by `src/10_figure_primary_effects.py` from
+`results/analysis/primary_results.csv` only.*
+
 ### E.2 Statistical significance, effect size, business significance
 
 **Statistical significance** is decided only by Holm-adjusted p < 0.05. All six
@@ -342,11 +359,10 @@ so significance alone is not a business verdict.
 **Effect size** is reported in the outcome's natural unit: percentage points for
 visit and conversion, USD per randomized customer for spend. In this sample the
 Men's point estimates are larger than the Women's — about 1.7× on visit, 1.8×
-on spend, and 2.2× on conversion. That is a comparison of estimated magnitudes,
-not a statistically established between-campaign difference: the six
-confirmatory tests are each campaign versus No E-Mail; `plan.md` lists a
-Mens-vs-Womens contrast only as exploratory, and no such estimate is reported
-in `results/`.
+on spend, and 2.2× on conversion. The six confirmatory tests are each campaign
+versus No E-Mail, so this ratio is not itself a test. The direct
+Mens-vs-Womens contrast, which `plan.md` lists as exploratory, is reported in
+§E.5.
 
 **Business significance** cannot be fully assessed from this dataset. There is
 no campaign cost, margin, or customer-lifetime-value information (A4), so a
@@ -392,17 +408,51 @@ byte-identical (see `mistakes.md` §M10).
 probability, conversion probability, and mean spending relative to no email,
 over the observed window.
 
-**Not a tested difference:** in this sample the Men's estimated absolute
-effects are larger than the Women's on all three outcomes (about 1.7× visit,
-1.8× spend, 2.2× conversion). The six confirmatory tests are each
-campaign versus No E-Mail; no Mens-vs-Womens estimate is reported in
-`results/` (`plan.md` lists that contrast only as exploratory), so this is not
-a statistically established between-campaign difference.
+**Exploratory, not confirmatory:** the Men's campaign raised visits and
+conversion more than the Women's campaign (§E.5, nominal p-values). The
+spend comparison is borderline (nominal p = 0.03) and reverses on the
+evaluation subset, so which campaign raises revenue more is not established
+(§E.5).
 
 **Not supported:** that the campaigns are profitable; that the effects come from
 email content, opens, or reads; that the effects persist beyond the window;
 that the decomposition components are causal mechanisms; that the effects
 generalize to other populations, seasons, or campaign designs.
+
+### E.5 Exploratory: Men's versus Women's campaign
+
+The business question an email manager would ask first is which campaign to
+send. `plan.md` lists this contrast in the exploratory set; it was not run in
+the main analysis and was added on 2026-12-04 by
+`src/09_exploratory_head_to_head.py`, which reads the arm counts in
+`results/analysis/funnel_descriptive.csv` (visit, conversion) and
+`data/raw/` read-only (spend), and writes
+`results/analysis/exploratory_head_to_head.csv`. Same estimators as the
+primary contrasts (Wald for proportions, Welch for spend); **nominal p-values,
+outside the Holm family**.
+
+| Contrast | Outcome | Difference (pp) | 95% CI (pp) | Nominal p |
+|---|---|---:|---|---:|
+| Mens − Womens | visit | +3.1356 | [+2.4285, +3.8428] | 3.59e-18 |
+| Mens − Womens | conversion | +0.3694 | [+0.1744, +0.5644] | 0.000206 |
+
+| Contrast | Outcome | Difference (USD per randomized customer) | 95% CI (USD) | Nominal p |
+|---|---|---:|---|---:|
+| Mens − Womens | spend | +0.345415 | [+0.032561, +0.658268] | 0.0305 |
+
+All three are causal assignment contrasts under randomization, but
+exploratory. The visit and conversion differences are large relative to their
+uncertainty. The spend difference is borderline: its nominal p-value (0.0305)
+would pass a Holm correction over these three exploratory tests (adjusted
+p = 0.0305) but not a Bonferroni one (threshold 0.05/3 ≈ 0.017), its 95% CI
+almost reaches zero, and it is not stable across samples. On
+the 12,799-row evaluation subset (§L) the Women's spend effect is larger than
+the Men's (+$0.772 vs +$0.534), with a direct Mens − Womens difference of
+−$0.238, 95% CI [−$0.796, +$0.320]
+(`evaluation/v2_holdout/results/sensitivity_head_to_head.csv`). **The data
+support "the Men's campaign raised visits and conversion more than the
+Women's"; they do not reliably establish which campaign raises revenue
+more.**
 
 ---
 
@@ -463,6 +513,18 @@ from AI assistance.
 | R1 deduplication quantities | **No** | Agent-authored verification artifacts |
 | VT-1…VT-10 themselves | **No** | Agent-authored; not externally reviewed |
 
+### F.3a Full rerun from raw data (2026-12-04)
+
+The whole pipeline `src/01`–`src/08` was rerun through `src/run.sh` on the raw
+file with the expected SHA-256, in a separate environment, with Claude (an AI
+assistant) operating the run. Result: every script exit 0, VT-1…VT-10 + INT
+11/11 PASS. The regenerated substantive CSVs match the committed ones except in
+the last floating-point digit of some p-values and statistics (for example
+`2.707655809356535e-113` vs `2.707655809356536e-113`), consistent with
+different library versions. The rerun outputs were not committed, so the
+original artifacts stay as produced. This is another AI-operated check, not
+the pending human protocol.
+
 ### F.4 Layer 3 — human verification protocol (pending)
 
 `VERIFICATION_PROTOCOL.md` defines three stages:
@@ -483,7 +545,7 @@ validation.
 - Tag `v0.1-verification-baseline` (`7d0c9c5`): pre-analysis verification state.
 - Tag `pre-unit-label-fix` (`86eb4fe`): preserves the M6 labels verbatim.
 - Tag `pre-r3-interpretation-fix` (`f71ea24`): preserves the M8 claim verbatim.
-- `results/logs/exit_codes.csv`: 21 wrapper-era runs (17 exit 0, 4 exit 1),
+- `results/logs/exit_codes.csv`: 24 wrapper-era runs (20 exit 0, 4 exit 1; the last three are the 2026-12-04 review runs of `src/09` and `src/10`),
   with timestamped logs and 3 preserved failure copies.
 - `git diff` between a pre-correction tag and the correction commit is the
   auditable record of exactly what changed.
@@ -612,7 +674,9 @@ in `mistakes.md` and `docs/error_taxonomy.md`.
 
 ---
 
-## H. Critical Reflection
+## H. Error Synthesis (analytical summary)
+
+*This section is the analytical synthesis of the error record. The personal reflection required by the syllabus is in [`REFLECTION.md`](REFLECTION.md) / `REFLECTION.pdf`.*
 
 **What went wrong.** The agent produced a complete, numerically reproducible
 analysis, but the record contains 22 confirmed error items across five
@@ -667,8 +731,9 @@ new test with a negative control. It does **not** show general improvement. The
 error classes did not decline monotonically — the observed sequence ran
 statistical → fixture-design → implementation → verification-format →
 reporting-unit → interpretation → test-construction. Each phase surfaced a new
-kind of defect. No prospective,
-held-out test of the agent's behavior was run. The durable change is the
+kind of defect. Within the original analysis no
+held-out test of the agent's behavior was run; a retrospective holdout
+comparison was added later (§L). The durable change is the
 **detection surface**: tagged pre-correction snapshots, timestamped failure
 logs, VT-9/VT-10 with negative controls, and idempotent logging. Those make the
 next error easier to see; they do not prove the agent will see it.
@@ -809,6 +874,11 @@ src/run.sh 05_analysis_primary.py main-rerun
 src/run.sh 06_balance_and_robustness.py main-rerun
 src/run.sh 07_analysis_independent.py main-rerun
 src/run.sh 08_reconcile_and_report.py main-rerun
+
+# Added 2026-12-04; script 09 requires raw data for the complete contrast.
+# Script 10 uses saved results only.
+src/run.sh 09_exploratory_head_to_head.py review-2026-12-04
+src/run.sh 10_figure_primary_effects.py review-2026-12-04
 ```
 
 The wrapper writes a timestamped log per run to `results/logs/`, appends the
@@ -854,39 +924,44 @@ unless you intend to reproduce the historical artifacts.
 
 ```
 .
-├── AGENTS.md                     # 14 governing rules
 ├── README.md                     # this file
-├── MODEL_USE_DISCLOSURE.md       # verified / reported / unknown model identities
+├── REFLECTION.md / REFLECTION.pdf  # Deliverable 4: one-page reflection
+├── AGENTS.md                     # 14 governing rules (original agent)
 ├── plan.md                       # approved analysis plan v1.1
 ├── mistakes.md                   # verbatim error record and re-tests
+├── MODEL_USE_DISCLOSURE.md       # verified / reported / unknown model identities
 ├── VERIFICATION_PROTOCOL.md      # pending human blinded-verification protocol
-├── pyproject.toml
-├── uv.lock
-├── data/
-│   ├── raw/                      # hillstorm_no_indices.csv — excluded by .gitignore
-│   └── derived/                  # empty placeholder
+├── pyproject.toml, uv.lock
+├── data/raw/                     # NOT in the repository (.gitignore); see §J.2
 ├── docs/
-│   └── error_taxonomy.md         # non-overlapping error classification
-├── src/
-│   ├── 01_verify_duplicates_primary.py
-│   ├── 02_verify_duplicates_independent.py
-│   ├── 03_compare_and_report.py
-│   ├── 04_negative_controls.py
-│   ├── 05_analysis_primary.py
-│   ├── 06_balance_and_robustness.py
-│   ├── 07_analysis_independent.py
-│   ├── 08_reconcile_and_report.py
-│   ├── run.sh
-│   └── fixtures/
-│       ├── nc1_visit.csv
-│       ├── nc2_spend.csv
-│       ├── nc3_collision.csv
-│       └── pc1_invariance.csv
-└── results/
-    ├── verification/             # duplicate-row audit, controls, consoles, logs
-    ├── analysis/                 # primary/robustness CSVs, reports, VT results
-    │   └── human_verification/   # two separate AI computational audits + evidence record
-    └── logs/                     # timestamped run logs, failure copies, exit_codes.csv
+│   ├── error_analysis_final.md   # Deliverable 3: error analysis (Markdown)
+│   ├── ERROR_ANALYSIS.pdf        # Deliverable 3: error analysis (PDF)
+│   ├── error_taxonomy.md         # non-overlapping error classification
+│   ├── repeatability_evaluation.md  # fresh-session rerun on the full data
+│   ├── repeatability_evidence/   # that session's original report, plan, scripts, logs, results
+│   └── overleaf_error_analysis/  # Historical LaTeX/Markdown drafting materials
+├── src/                          # Deliverable 1: original agent pipeline
+│   ├── 01_…08_*.py               # verification, analysis, reconciliation (§C)
+│   ├── 09_exploratory_head_to_head.py  # added 2026-12-04 (§E.5)
+│   ├── 10_figure_primary_effects.py    # added 2026-12-04 (§E.1)
+│   ├── run.sh                    # evidence-preserving wrapper
+│   └── fixtures/                 # hand-checkable fixtures (§J.4)
+├── results/
+│   ├── verification/             # duplicate-row audit, controls, consoles, logs
+│   ├── analysis/                 # primary/robustness CSVs, figure, reports, VT results
+│   │   └── human_verification/   # two separate AI computational audits + evidence record
+│   └── logs/                     # timestamped run logs, failure copies, exit_codes.csv
+├── agent_v2/                     # codified second-generation agent (§L)
+│   ├── AGENTS.md, WORKFLOW.md
+│   ├── config/analysis.yaml      # frozen configuration
+│   ├── scripts/, checks/         # frozen pipeline and automated checks
+│   └── review/                   # claim-review protocol
+└── evaluation/
+    ├── EVALUATION_PROTOCOL.md    # protocol written before the V1/V2 runs
+    ├── split/                    # split script, seed, hashes (§L.2)
+    ├── v1_baseline/              # original instructions, fresh session, holdout subset (+ logs/)
+    ├── v2_holdout/               # codified agent run (+ logs/, frozen_v2_sha256.txt)
+    └── independent_review/       # V1 vs V2 comparison and recomputations
 ```
 
 **Key artifacts**
@@ -926,7 +1001,9 @@ The V2 source code was frozen before the holdout test. Subsequent comparisons co
 
 ### L.2 Experimental design
 
-The original dataset was divided into a development subset (51,201 rows) and an evaluation subset (12,799 rows), stratified by experimental arm with a fixed seed.
+The original dataset was divided into a development subset (51,201 rows) and an evaluation subset (12,799 rows), stratified by experimental arm with a fixed seed. The evaluation subset keeps 20% of each arm (4,261 Mens, 4,261 No E-Mail, 4,277 Womens).
+
+**Reproducibility of the split.** The script that made the split is in `evaluation/split/split_dataset.py` (seed `20261123`), with both SHA-256 digests in `evaluation/split/README.md`: development `c3464b8c…` (the hash in the frozen V2 configuration, because V2 was built on it) and evaluation `b44152ec…` (the hash recorded by both evaluation runs). Re-running the script on the full dataset reproduced both files byte for byte (check run on 2026-12-04, see `evaluation/split/README.md`).
 
 Two fresh agent sessions analyzed the same evaluation subset:
 
@@ -946,6 +1023,19 @@ This was a retrospective split: the complete dataset had already been analyzed b
 | Mean spend | +$0.534 per randomized row | +$0.772 per randomized row |
 
 V1 and V2 produced the same six final estimates within rounding. All six primary tests were statistically significant after Holm correction at a 5% family-wise error rate.
+
+**Does the holdout reach the same conclusions as the original analysis?** Yes on direction and significance. All six original point estimates fall within the corresponding holdout confidence intervals. This is consistent with sampling variability, although the samples overlap and the comparison is not an independent replication.
+
+| Contrast | Outcome | Original (64,000 rows) | Holdout (12,799 rows), 95% CI | Original estimate inside holdout CI? |
+|---|---|---:|---|---|
+| Mens vs No | visit (pp) | +7.659 | +8.214 [+6.727, +9.701] | Yes |
+| Mens vs No | conversion (pp) | +0.681 | +0.657 [+0.249, +1.086] | Yes |
+| Mens vs No | spend (USD) | +0.770 | +0.534 [+0.116, +0.953] | Yes |
+| Womens vs No | visit (pp) | +4.523 | +5.058 [+3.638, +6.480] | Yes |
+| Womens vs No | conversion (pp) | +0.311 | +0.465 [+0.076, +0.870] | Yes |
+| Womens vs No | spend (USD) | +0.424 | +0.772 [+0.269, +1.276] | Yes |
+
+Sources: `results/analysis/primary_results.csv`; `evaluation/v2_holdout/results/estimates_primary.csv` (Newcombe CIs for binary outcomes, Welch for spend). One substantive difference: the spend ranking of the two campaigns reverses on the holdout (§E.5). The original analysis uses an unpooled z-test with Wald CIs; V2 uses a pooled z-test with Newcombe CIs (`evaluation/v2_holdout/decisions.md`, D-PRE-03), so p-values and intervals are not computed identically.
 
 Separate read-only calculations directly from the evaluation CSV confirmed the six estimates, raw and Holm-adjusted p-values, and V2's six per-comparison 95% confidence intervals.
 
@@ -969,11 +1059,19 @@ Both agents performed self-verification, and only selected quantitative results 
 
 The frozen V2 claim-review stage requires run-specific verdicts and contains a potentially misleading static reviewer-disclosure sentence. These limitations are documented in `agent_v2/review/CLAIM_REVIEW_SETUP.md`.
 
+**Isolation was imperfect.** The frozen V2 package contained the `review/claim_verdicts.yaml` written during development (byte-identical to the development run's file). It holds qualitative verdicts on the development results, for example that all six Holm-adjusted p-values were below 0.05, but no numerical estimates (`evaluation/v2_holdout/mistakes.md`, M-001). The agent treated it as unverified and replaced it, but its presence means the "no earlier results in context" condition was not fully met for V2.
+
+**V2 is specific to this dataset.** Column names, arms, covariates and some thresholds are hard-coded in `agent_v2/config/analysis.yaml` and the scripts. One legacy threshold from the full-data analysis (dropping spend = 499) turned out to be a no-op on the holdout (M-002). V2 is a codified workflow for the Hillstrom schema, not yet a general agent for unfamiliar datasets.
+
+**Freeze and run evidence.** The run logs cited in the two mistake logs are now included: `evaluation/v1_baseline/logs/` and `evaluation/v2_holdout/logs/run_build01_20261124/`, `run_build02_20261124/` (input hashes, seeds, frozen plan and configuration, stage logs, the manual duplicate check, model disclosure). `evaluation/v2_holdout/frozen_v2_sha256.txt` is the hash manifest written when V2 was frozen; every script, check, configuration and instruction file in `agent_v2/` matches it (verified 2026-12-04; the development `claim_verdicts.yaml` listed in the manifest is deliberately not part of `agent_v2/`). The manifest's file timestamp (2026-11-23 18:16 UTC) precedes both evaluation runs (V1 logs from 2026-11-24 08:30 UTC, V2 from 10:10 UTC), but file timestamps are weak evidence: Git history alone cannot show the order, because `agent_v2/` and `evaluation/` were committed together on 2026-12-01 (commit `abf1861`). The evaluation protocol written before the runs is in `evaluation/EVALUATION_PROTOCOL.md`.
+
 ### L.6 Where to find the evidence
 
 - `agent_v2/` — codified agent instructions, workflow, scripts, and checks.
 - `evaluation/v1_baseline/` — baseline implementation, results, report, and errors.
 - `evaluation/v2_holdout/` — codified agent results, decisions, report, and errors.
 - `evaluation/independent_review/v1_vs_v2_evaluation.md` — detailed comparison and independent computational checks.
+- `evaluation/split/` — split script, seed and hashes; `evaluation/EVALUATION_PROTOCOL.md` — protocol fixed before the runs.
+- `evaluation/v1_baseline/logs/`, `evaluation/v2_holdout/logs/`, `evaluation/v2_holdout/frozen_v2_sha256.txt` — run logs and freeze manifest.
 
-The raw datasets are not redistributed. Reproduction requires authorized access to the original dataset and recreation of the documented split.
+The raw datasets are not redistributed. Reproduction requires authorized access to the original dataset and running `evaluation/split/split_dataset.py` on it, which regenerates both subsets with the hashes in `evaluation/split/README.md`.

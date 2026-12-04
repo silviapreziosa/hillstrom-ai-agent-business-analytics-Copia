@@ -1,0 +1,42 @@
+=== Stage 10 final gate | run build02_20261124 | 2026-11-24T10:09:12Z ===
+{
+  "mode": "full",
+  "timestamp_utc": "2026-11-24T10:09:13Z",
+  "n_checks": 38,
+  "n_pass": 38,
+  "n_fail": 0,
+  "n_pending": 0,
+  "failures": [],
+  "final_gate": true
+}
+
+exit code: 0
+PASS: final verification gate passed
+=== Stage 10 final gate | run build02_20261124 | 2026-11-24T10:09:39Z ===
+{
+  "mode": "full",
+  "timestamp_utc": "2026-11-24T10:09:41Z",
+  "n_checks": 38,
+  "n_pass": 38,
+  "n_fail": 0,
+  "n_pending": 0,
+  "failures": [],
+  "final_gate": true
+}
+
+exit code: 0
+PASS: final verification gate passed
+=== Stage 10 final gate | run build02_20261124 | 2026-11-24T10:11:38Z ===
+{
+  "mode": "full",
+  "timestamp_utc": "2026-11-24T10:11:40Z",
+  "n_checks": 38,
+  "n_pass": 38,
+  "n_fail": 0,
+  "n_pending": 0,
+  "failures": [],
+  "final_gate": true
+}
+
+exit code: 0
+PASS: final verification gate passed

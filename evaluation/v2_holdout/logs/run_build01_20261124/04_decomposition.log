@@ -1,0 +1,10 @@
+=== Stage 04 decomposition | run build01_20261124 | 2026-11-24T09:59:29Z ===
+    treatment   control  p_treat  p_control    m_treat  m_control  mean_spend_treat  mean_spend_control  total_difference  identity_total  identity_residual
+  Mens E-Mail No E-Mail 0.012673   0.006102  79.068519  76.681923          1.002042            0.467902           0.53414         0.53414      -1.665335e-15
+Womens E-Mail No E-Mail 0.010755   0.006102 115.304348  76.681923          1.240122            0.467902           0.77222         0.77222      -1.665335e-15
+    treatment   control ordering  p_treat  p_control    m_treat  m_control  total_difference  conversion_part  basket_part  sum_parts     residual  conversion_share  basket_share                   unit                                                                                     note
+  Mens E-Mail No E-Mail        A 0.012673   0.006102  79.068519  76.681923           0.53414         0.519577     0.014563    0.53414 1.776357e-15          0.972736      0.027264 USD per randomized row Descriptive identity only. Conversion is post-treatment; parts are not causal mediation.
+  Mens E-Mail No E-Mail        B 0.012673   0.006102  79.068519  76.681923           0.53414         0.503894     0.030246    0.53414 1.776357e-15          0.943375      0.056625 USD per randomized row Descriptive identity only. Conversion is post-treatment; parts are not causal mediation.
+Womens E-Mail No E-Mail        A 0.010755   0.006102 115.304348  76.681923           0.77222         0.536551     0.235668    0.77222 1.776357e-15          0.694817      0.305183 USD per randomized row Descriptive identity only. Conversion is post-treatment; parts are not causal mediation.
+Womens E-Mail No E-Mail        B 0.010755   0.006102 115.304348  76.681923           0.77222         0.356828     0.415392    0.77222 1.776357e-15          0.462081      0.537919 USD per randomized row Descriptive identity only. Conversion is post-treatment; parts are not causal mediation.
+PASS: both orderings verified against arm-level statistics

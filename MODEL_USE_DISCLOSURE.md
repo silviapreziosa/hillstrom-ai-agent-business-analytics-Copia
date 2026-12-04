@@ -136,3 +136,23 @@ A future version should, at minimum:
   (errors found by the separate AI audits).
 - `results/analysis/human_verification/independent_primary_audit.md` and
   `independent_robustness_audit.md`.
+
+## 9. Update 2026-12-04: model records for the later runs
+
+The later evaluation runs did record the agent model, and those records are
+now in the repository:
+
+| Run | Record | Agent model recorded |
+|---|---|---|
+| V1 baseline on the evaluation subset (2026-11-24) | `evaluation/v1_baseline/logs/model_calls.md` | `opencode` / `deepseek-v4.1-flash-free` |
+| V2 codified run on the evaluation subset (2026-11-24) | `evaluation/v2_holdout/logs/run_build02_20261124/model_disclosure.md` | `opencode` / `deepseek-v4.1-flash-free` |
+| Fresh-session rerun on the full data (2026-11-18) | `docs/repeatability_evaluation.md` (self-reported by the agent) | `opencode/deepseek-v4.1-flash-free` |
+
+DeepSeek V4.1 Flash Free is one of the models the project brief permits. These
+are records written by the agent sessions themselves, not provider logs. In
+both evaluation runs, no language model was called by the analysis code; the
+agent wrote the code and the prose, and every number comes from script output.
+
+Still unknown: the model(s) behind the two separate AI audits in
+`results/analysis/human_verification/` and behind the original 2026-11-05 to
+2026-11-18 sessions, and the prompts of all sessions.
